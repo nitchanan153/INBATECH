@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทะเบียน SOP องค์กร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consultant's working register and document desk, calm, exact, ruled
+   IDEA the ISO master list of documents plus the SOP form it controls, run as the canvas flow (input, process, output)
+   PICTURE the 12-month plan at true time scale, every SOP a block filling as it moves through process steps 3 to 6; in the editor, a swimlane flowchart drawn from the steps
+   COLOUR stone ground, black ink, brick for phase 1, approvals and what matters, white panels
+   TYPE Schibsted Grotesk + IBM Plex Sans Thai
+   LAYOUT title + figures, controls, process strip, plan matrix, register; editor is a full-height sheet: steps left, flowchart right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#201d1a);--ink:light-dark(#151311,#eeeae4);--mute:light-dark(#5d5850,#a9a298);--rule:light-dark(#d3cec6,#3a3530);--brick:light-dark(#c8371e,#f0694d);--onbrick:light-dark(#ffffff,#1a0d09);--p3:light-dark(#948d82,#857e75);--soft:light-dark(#f4f2ee,#28241f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Schibsted Grotesk','IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:0;max-width:64ch}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.fg{padding:10px 12px 0 0}
+.fg b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fg span{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.fg.hot b{color:var(--brick)}
+.meter{display:flex;height:6px;background:var(--rule);margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.meter i+i{background:var(--p3)}
+.ctl{margin-top:28px;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.type{position:relative;display:block;background:var(--panel);border:1px solid var(--rule);padding:14px 16px;cursor:pointer}
+.type input{position:absolute;opacity:0;pointer-events:none}
+.type b{display:block;font-size:18px;line-height:1.35}
+.type small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.type .f{color:var(--ink);margin-top:6px}
+.type.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.type.on b::after{content:'';display:inline-block;width:10px;height:10px;background:var(--brick);margin-left:10px;vertical-align:middle}
+.type:focus-within{outline:2px solid var(--brick);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:15px;line-height:1.3}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--brick)}
+.chip:has(input:checked){border-color:var(--ink)}
+.chip em{font-style:normal;font-size:13px;font-weight:600;color:var(--brick)}
+.chip.lock{background:transparent;border-style:dashed;cursor:default;color:var(--mute)}
+.proj{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;max-width:720px}
+.fl{display:block}
+.fl>span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.fl input,.fl textarea,.fl select,.es>textarea,.stp input,.stp textarea,.hr input,#jsonIn,.copybox textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:9px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:0;min-height:44px}
+textarea{resize:vertical}
+input:disabled,textarea:disabled,select:disabled{opacity:.65}
+.sync{margin:0;font-size:14px;color:var(--mute)}
+.sync b{color:var(--ink);font-weight:600}
+.sync.warn b{color:var(--brick)}
+.plan{background:var(--panel);border-block:1px solid var(--rule)}
+.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:16px}
+.plan-h p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:14px;height:14px;background:var(--ink)}
+.legend i.c1{background:var(--brick)}
+.legend i.c3{background:var(--p3)}
+.proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 18px;border-top:2px solid var(--ink);margin-bottom:26px}
+.pc{padding:10px 0 4px}
+.pc .pn{font-size:13px;color:var(--mute)}
+.pc b{display:block;font-size:15px;line-height:1.35}
+.pc .pv{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mute);line-height:1.3}
+.pc .pv strong{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{flex:none;display:inline-block;width:18px;height:18px;border:2px solid var(--ink);color:var(--ink)}
+.mx{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,3fr) minmax(0,3fr) minmax(0,6fr)}
+.ph{padding:0 10px 10px;border-left:1px solid var(--rule);font-size:14px;line-height:1.4}
+.ph b{display:block;font-size:15px}
+.ph b.p1{color:var(--brick)}
+.ph span{display:block;color:var(--ink)}
+.ph em{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:2px}
+.rl{padding:9px 12px 9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.35;font-weight:600}
+.rl small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.cell{border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:9px 10px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.blk{width:22px;height:22px;padding:0;border:2px solid currentColor;background:transparent;cursor:pointer;color:var(--ink)}
+.blk.g1,.sw.g1{background:linear-gradient(to top,currentColor 25%,transparent 25%)}
+.blk.g2,.sw.g2{background:linear-gradient(to top,currentColor 50%,transparent 50%)}
+.blk.g3,.sw.g3{background:linear-gradient(to top,currentColor 75%,transparent 75%)}
+.blk.g4,.sw.g4{background:currentColor}
+.blk.p1{color:var(--brick)}
+.blk.p3{color:var(--p3)}
+.blk:hover,.blk:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:var(--bg);border-bottom:2px solid var(--ink)}
+@media(min-width:900px){.tools{position:sticky;top:0;z-index:5}}
+.seg{display:inline-flex;border:1px solid var(--ink);background:var(--panel)}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{flex:1 1 200px;min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.brick{background:var(--brick);border-color:var(--brick);color:var(--onbrick)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--rule);color:var(--mute)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.count{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.copybox{margin-top:12px;padding:14px;background:var(--panel);border:1px solid var(--brick)}
+.copybox p{margin:0 0 8px;font-size:15px}
+.copybox textarea{height:140px;font:13px/1.5 ui-monospace,monospace}
+.sec{margin-top:36px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sec-h small{color:var(--mute);font-size:14px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:bottom;line-height:1.35}
+th.w-no{width:76px}
+th.w-dp{width:13%}
+th.w-nm{width:23%}
+th.w-ow{width:14%}
+th.w-sh{width:17%}
+th.w-pr{width:84px}
+th.w-st{width:160px}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px;line-height:1.55}
+td.no{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.no b{display:block;font-size:18px;line-height:1.3}
+td.no small{color:var(--mute);font-size:13px}
+td.nm small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+td.dp{font-size:14px;color:var(--mute)}
+.open{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1.45;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.open:hover{text-decoration-color:var(--brick)}
+.tag{display:inline-block;margin:6px 6px 0 0;font-size:13px;line-height:1.5;padding:0 8px;border:1px solid var(--rule);color:var(--mute)}
+.tag.law{border-color:var(--brick);color:var(--brick)}
+td.ow b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags span{font-size:13px;line-height:1.5;padding:2px 8px;background:var(--soft);border:1px solid var(--rule)}
+.pb{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 8px;line-height:1.4}
+.pb.p1{background:var(--brick);color:var(--onbrick)}
+.pb.p2{background:var(--ink);color:var(--bg)}
+.pb.p3{border:1px solid var(--p3);color:var(--mute)}
+.stg{width:100%;min-height:44px;font:inherit;font-size:14px;padding:0 8px;border:1px dashed var(--mute);background:transparent;color:var(--mute);cursor:pointer}
+.stg.g1,.stg.g2,.stg.g3{border:1px solid var(--brick);color:var(--brick);background:color-mix(in srgb,var(--brick) 8%,transparent)}
+.stg.g4{border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.stg option{background:var(--panel);color:var(--ink)}
+.empty{padding:20px 0;color:var(--mute);margin:0}
+.kit{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--rule);border-top:0}
+.kit li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:14px;border-top:1px solid var(--rule)}
+.kit .k{font-size:18px;font-weight:700;grid-row:span 3}
+.kit small{color:var(--mute);font-size:13px}
+.kit p{margin:2px 0 0;font-size:15px}
+.kit .none{display:block;padding:16px;color:var(--mute)}
+.foot{border-top:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.cols h2{font-size:18px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:1.3em;font-size:15px}
+.cols li{margin-bottom:4px}
+.cols p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:15px;max-width:min(560px,calc(100vw - 32px));z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+dialog{color:var(--ink)}
+#ed{width:min(1240px,calc(100vw - 24px));max-width:none;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;padding:0;border:1px solid var(--ink);background:var(--bg)}
+#add{width:min(640px,calc(100vw - 24px));max-width:none;padding:0;border:1px solid var(--ink);background:var(--bg)}
+dialog::backdrop{background:rgba(15,13,11,.5)}
+.edw{display:flex;flex-direction:column;height:100%}
+.edtop{padding:14px clamp(14px,2vw,24px) 10px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.edhead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-start;justify-content:space-between}
+.edid small{color:var(--mute);font-size:14px}
+.edid h2{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:2px 0 0}
+.edacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.svs{font-size:13px;color:var(--mute);white-space:nowrap}
+.ready{font-size:13px;white-space:nowrap;padding:2px 8px;border:1px solid var(--rule);color:var(--mute)}
+.stepper{display:flex;margin-top:12px;border:1px solid var(--ink);background:var(--panel);overflow-x:auto}
+.stepper button{flex:1 0 120px;min-height:52px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--mute);font:inherit;font-size:13px;text-align:left;padding:6px 10px;cursor:pointer;line-height:1.3}
+.stepper button:last-child{border-right:0}
+.stepper button b{display:block;font-size:15px;color:var(--ink)}
+.stepper button.done{background:var(--soft)}
+.stepper button.cur{background:var(--ink);color:var(--bg)}
+.stepper button.cur b{color:var(--bg)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.hint:empty{display:none}
+.hint.bad{color:var(--brick)}
+.edbody{flex:1;overflow:auto;padding:0 clamp(14px,2vw,24px) 48px}
+.es{background:var(--panel);border:1px solid var(--rule);padding:clamp(14px,2vw,22px);margin-top:16px}
+.esh{margin-bottom:12px}
+.esh h3{margin:0;font-size:18px;line-height:1.35}
+.esh p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ex{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--brick);background:var(--panel);font-size:14px}
+.fg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.fg4 .wide{grid-column:1/-1}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.fl em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:-2px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.live{font-size:14px;color:var(--mute);font-style:italic}
+details.qs,details.alt{border:1px solid var(--rule);padding:8px 12px;background:var(--bg);margin-bottom:10px}
+details.alt{margin:12px 0 0}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:30px;line-height:30px}
+.qs ol{margin:6px 0 10px;padding-left:1.4em;font-size:15px}
+.alt p{margin:6px 0;font-size:14px;color:var(--mute)}
+#jsonIn{margin-top:8px;font:13px/1.5 ui-monospace,monospace}
+.draft{margin-top:12px;border:1px solid var(--brick);padding:14px;background:var(--bg)}
+.draft h4{margin:0 0 4px;font-size:16px}
+.draft p{margin:0;font-size:14px;color:var(--mute)}
+.draft ol{margin:8px 0;padding-left:1.4em;font-size:14px;max-height:220px;overflow:auto}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.flowbox{border:1px solid var(--rule);background:var(--bg);overflow:auto;position:sticky;top:12px;max-height:calc(100dvh - 120px)}
+.flowbox svg{display:block}
+.flowbox .empty{padding:24px}
+.stp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px;border:1px solid var(--rule);background:var(--bg);margin-bottom:8px}
+.stp .num{font-weight:700;font-size:18px;line-height:44px;text-align:center}
+.stpb{display:grid;gap:6px}
+.r1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.r1 input[data-s=who]{flex:1 1 160px;width:auto;font-weight:600}
+.dec{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px;white-space:nowrap;cursor:pointer}
+.dec input{width:18px;height:18px;min-height:0;accent-color:var(--brick)}
+.mv{display:inline-flex}
+.mv button{min-width:44px;min-height:44px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mv button+button{border-left:0}
+.mv button:disabled{opacity:.4;cursor:default}
+.r3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.nof{display:none;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.nof input{width:70px}
+.isdec{border-color:var(--brick)}
+.isdec .nof{display:inline-flex}
+.hr{display:grid;grid-template-columns:100px 170px minmax(0,1fr) 64px;gap:6px;margin-bottom:6px}
+.hr button{min-height:44px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.split2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px}
+.checks li{display:flex;gap:8px;color:var(--mute)}
+.checks li i{font-style:normal;width:1.2em;flex:none}
+.checks li.ok{color:var(--ink)}
+.checks li.ok i{font-weight:700}
+.rev{margin:10px 0 0;padding-left:1.2em;font-size:15px}
+.addf{padding:20px;display:grid;gap:12px}
+.addf h2{font-size:22px}
+@media(max-width:1000px){.split{grid-template-columns:1fr}.flowbox{position:static;max-height:none}}
+@media(max-width:900px){.proc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+.stack thead{display:none}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 14px 16px;border-bottom:1px solid var(--rule)}
+.stack td{display:block;border:0;padding:0;grid-column:1/-1}
+.stack td.no{grid-column:1;grid-row:1}
+.stack td.pr{grid-column:2;grid-row:1}
+.stack td.no b,.stack td.no small{display:inline}
+.stack td.no small{margin-left:8px}
+.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.stack td.sc{margin-top:4px}
+.cols{grid-template-columns:1fr}
+}
+@media(max-width:760px){.head{grid-template-columns:1fr}.types{grid-template-columns:1fr}}
+@media(max-width:700px){#ed{width:100vw;height:100vh;height:100dvh;margin:0;border:0;overflow:auto}.edw{display:block;height:auto}.edbody{overflow:visible}.hr{grid-template-columns:1fr 1fr}.hr .w{grid-column:1/-1}.proj{grid-template-columns:1fr}}
+@media(max-width:640px){
+.mx{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,6fr)}
+.mx .corner{display:none}
+.rl{grid-column:1/-1;padding-top:12px}
+.cell{border-top:0;padding:2px 6px 12px}
+.cell.c1{border-left:0;padding-left:0}
+.ph{padding:0 6px 8px}
+.ph:nth-child(2){border-left:0;padding-left:0}
+.ph em{display:none}
+.blk{width:18px;height:18px}
+.seg button{padding:0 11px}
+.proc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.meter i,#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>จัดทำ SOP ทุกแผนกด้วย AI</h1>
+    <p class="lede">จัดลำดับ SOP ที่บริษัทต้องมี กดชื่อเอกสารเพื่อเขียนตามแม่แบบ 8 หัวข้อ บันทึกสัมภาษณ์จากหน้างานแล้วให้ Claude ร่าง ระบบวาด Flowchart ตามผู้รับผิดชอบให้อัตโนมัติ และติดตามจนประกาศใช้</p>
+   </div>
+   <div class="figs" aria-live="polite">
+    <div class="fg"><b id="fTotal">0</b><span id="fTotalS">SOP ในทะเบียน</span></div>
+    <div class="fg hot"><b id="fP1">0/0</b><span id="fP1S">ระยะที่ 1 ประกาศใช้แล้ว</span></div>
+    <div class="fg"><b id="fPct">0%</b><span id="fDone">ประกาศใช้แล้ว</span><div class="meter"><i id="fBar"></i><i id="fBar2"></i></div></div>
+   </div>
+  </div>
+  <div class="ctl">
+   <fieldset>
+    <legend>ประเภทธุรกิจ</legend>
+    <div class="types" id="types">
+     <label class="type"><input type="radio" name="bt" value="t" id="bt-t"><b>ซื้อมาขายไป</b><small>Trading / Distribution</small><small class="f">หัวใจคือราคา สต็อก และเครดิตลูกค้า</small></label>
+     <label class="type"><input type="radio" name="bt" value="s" id="bt-s"><b>ธุรกิจบริการ</b><small>Service</small><small class="f">หัวใจคือขอบเขตงาน การส่งมอบ และการวางบิลตามงวด</small></label>
+     <label class="type"><input type="radio" name="bt" value="m" id="bt-m"><b>โรงงานผลิต</b><small>Manufacturing</small><small class="f">หัวใจคือแผนผลิต คุณภาพ และความปลอดภัย</small></label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend>แผนกที่มีในบริษัท</legend>
+    <div class="chips" id="chips"></div>
+   </fieldset>
+   <div class="proj">
+    <label class="fl"><span>ชื่อบริษัท (แสดงบนหัวเอกสาร SOP)</span><input id="company" maxlength="120" autocomplete="organization"></label>
+    <label class="fl"><span>วันเริ่มโครงการ</span><input id="start" type="date"></label>
+   </div>
+   <p class="sync" id="sync" role="status"></p>
+  </div>
+ </div>
+</header>
+
+<section class="band plan" aria-labelledby="planT">
+ <div class="wrap">
+  <div class="plan-h">
+   <div><h2 id="planT">Flow การจัดทำและแผน 12 เดือน</h2><p>แต่ละช่องคือ SOP หนึ่งฉบับ สีบอกระยะ ความเต็มของช่องบอกขั้นตอนที่ทำถึง กดช่องเพื่อเปิดเอกสาร</p></div>
+   <div class="legend"><span><i class="c1"></i>ระยะที่ 1</span><span><i></i>ระยะที่ 2</span><span><i class="c3"></i>ระยะที่ 3</span></div>
+  </div>
+  <div class="proc" id="proc"></div>
+  <div class="mx" id="mx"></div>
+ </div>
+</section>
+
+<main class="band">
+ <div class="wrap">
+  <div class="tools">
+   <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-view="dept">ตามแผนก</button><button type="button" data-view="phase">ตามระยะ</button><button type="button" data-view="kit">ชุดสอนงาน</button></div>
+   <div class="seg" role="group" aria-label="กรองตามระยะ"><button type="button" data-filter="0">ทุกระยะ</button><button type="button" data-filter="1">ระยะ 1</button><button type="button" data-filter="2">ระยะ 2</button><button type="button" data-filter="3">ระยะ 3</button></div>
+   <input id="q" class="search" type="search" placeholder="ค้นหาชื่อ SOP ตำแหน่ง หรือรหัส" aria-label="ค้นหา SOP">
+   <button id="addBtn" class="btn brick" type="button">+ เพิ่ม SOP</button>
+   <button id="copy" class="btn" type="button">คัดลอกตาราง</button>
+   <button id="csv" class="btn" type="button" hidden>ดาวน์โหลด .csv</button>
+  </div>
+  <p id="count" class="count"></p>
+  <div id="copyBox" class="copybox" hidden>
+   <p>เบราว์เซอร์ไม่อนุญาตให้คัดลอกอัตโนมัติ ข้อความถูกเลือกไว้แล้ว กด Ctrl+C หรือ ⌘C แล้ววางใน Excel หรือ Google Sheets</p>
+   <textarea id="copyTa" readonly aria-label="ข้อความสำหรับคัดลอก"></textarea>
+  </div>
+  <div id="reg"></div>
+ </div>
+</main>
+
+<footer class="band foot">
+ <div class="wrap cols">
+  <div>
+   <h2>วิธีเริ่มให้เร็ว</h2>
+   <ul>
+    <li>ทำเอกสารพื้นฐานระดับองค์กรก่อน เพราะทุก SOP อ้างอิงตารางอำนาจอนุมัติและผังองค์กร</li>
+    <li>เริ่มจาก SOP เดียวให้จบทั้ง Flow แล้วจึงขยายผลไปแผนกอื่น</li>
+    <li>สัมภาษณ์คนที่ทำงานจริง จดหรือพูดตามที่เล่า แล้วให้ Claude ร่าง Owner ตรวจทาน และทดลองใช้ 2–4 สัปดาห์ก่อนประกาศใช้</li>
+    <li>ทบทวนทุก SOP อย่างน้อยปีละครั้ง หรือเมื่อระบบงานเปลี่ยน</li>
+   </ul>
+  </div>
+  <div>
+   <h2>หมายเหตุ</h2>
+   <p>ชื่อตำแหน่งผู้รับผิดชอบอ้างอิงโครงสร้างทั่วไปของบริษัทขนาดกลาง ควรปรับให้ตรงกับผังองค์กรจริง</p>
+   <p>ป้าย “ข้อกฎหมายเกี่ยวข้อง” หมายถึงมีกฎหมายไทยกำกับ เช่น ประมวลรัษฎากร กฎหมายคุ้มครองแรงงาน กฎหมายความปลอดภัยในการทำงาน และ PDPA ควรให้ที่ปรึกษากฎหมายหรือสำนักงานบัญชีตรวจทานก่อนประกาศใช้</p>
+   <p>ร่างจาก Claude ใช้วงเล็บเหลี่ยม เช่น [ระบุวงเงิน] แทนข้อมูลเฉพาะของบริษัท ต้องเติมให้ครบก่อนประกาศใช้</p>
+  </div>
+ </div>
+</footer>
+
+<dialog id="ed" aria-labelledby="edT">
+ <div class="edw">
+  <div class="edtop">
+   <div class="edhead">
+    <div class="edid"><small id="edMeta"></small><h2 id="edT"></h2></div>
+    <div class="edacts"><span id="edSave" class="svs"></span><span id="edReady" class="ready"></span><button type="button" class="btn" data-act="dl" id="edDl" hidden>ดาวน์โหลดเอกสาร (.html)</button><button type="button" class="btn" data-act="copytxt">คัดลอกข้อความ</button><button type="button" class="btn ink" data-act="close">ปิด</button></div>
+   </div>
+   <div class="stepper" id="edStage" role="group" aria-label="ขั้นตอนการจัดทำ"></div>
+   <p id="edMsg" class="hint" role="status"></p>
+   <div id="edCopyBox" class="copybox" hidden><p>เบราว์เซอร์ไม่อนุญาตให้คัดลอกอัตโนมัติ ข้อความถูกเลือกไว้แล้ว กด Ctrl+C หรือ ⌘C</p><textarea id="edCopyTa" readonly aria-label="ข้อความสำหรับคัดลอก"></textarea></div>
+  </div>
+  <div class="edbody" id="edBody"></div>
+ </div>
+</dialog>
+
+<dialog id="add" aria-labelledby="addT">
+ <form class="addf" id="addForm" method="dialog">
+  <h2 id="addT">เพิ่ม SOP ที่ต้องการสร้าง</h2>
+  <label class="fl"><span>ชื่อ SOP</span><input id="aName" required maxlength="200" placeholder="เช่น การเบิกจ่ายวัสดุสิ้นเปลืองสำนักงาน"></label>
+  <label class="fl"><span>ชื่อภาษาอังกฤษ (ถ้ามี)</span><input id="aEn" maxlength="200"></label>
+  <div class="fg4">
+   <label class="fl"><span>แผนก</span><select id="aDept"></select></label>
+   <label class="fl"><span>ระยะ</span><select id="aP"><option value="1">ระยะที่ 1 · เดือนที่ 1–3</option><option value="2" selected>ระยะที่ 2 · เดือนที่ 4–6</option><option value="3">ระยะที่ 3 · เดือนที่ 7–12</option></select></label>
+  </div>
+  <label class="fl"><span>วัตถุประสงค์</span><textarea id="aPur" rows="2" maxlength="1000"></textarea></label>
+  <div class="fg4">
+   <label class="fl"><span>ผู้รับผิดชอบหลัก (Owner)</span><input id="aOwn" maxlength="200"></label>
+   <label class="fl"><span>ผู้เกี่ยวข้อง (คั่นด้วยจุลภาค)</span><input id="aStk" maxlength="500"></label>
+  </div>
+  <p id="addMsg" class="hint bad" role="status"></p>
+  <div class="row"><button type="submit" class="btn brick" id="addOk">เพิ่มและเปิดเอกสาร</button><button type="button" class="btn" id="addCancel">ยกเลิก</button></div>
+ </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const PH={1:{n:'ระยะที่ 1',m:'เดือนที่ 1–3',d:'กระทบเงิน ลูกค้า หรือกฎหมายโดยตรง',a:0,b:3},2:{n:'ระยะที่ 2',m:'เดือนที่ 4–6',d:'ลดความผิดพลาดและการส่งต่องานข้ามแผนก',a:3,b:6},3:{n:'ระยะที่ 3',m:'เดือนที่ 7–12',d:'วัดผล ยกระดับ และเตรียมสู่ ISO 9001',a:6,b:12}};
+const STG=['ยังไม่เริ่ม','เก็บข้อมูล','ร่างเอกสาร','ทดลองใช้','ประกาศใช้แล้ว'];
+const STG_N=['','ขั้นที่ 3','ขั้นที่ 4','ขั้นที่ 5','ขั้นที่ 6'];
+const TYPES={t:'ซื้อมาขายไป',s:'ธุรกิจบริการ',m:'โรงงานผลิต'};
+const DEPTS=[
+{id:'FND',n:'พื้นฐานระดับองค์กร',e:'Foundation',fixed:1},
+{id:'SAL',n:'ฝ่ายขาย',e:'Sales'},
+{id:'PUR',n:'ฝ่ายจัดซื้อ',e:'Purchasing'},
+{id:'FIN',n:'ฝ่ายบัญชีและการเงิน',e:'Accounting & Finance'},
+{id:'HR',n:'ฝ่ายบุคคล (HR)',e:'Human Resources'},
+{id:'OPS',n:{t:'ฝ่ายปฏิบัติการ: คลังสินค้าและจัดส่ง',s:'ฝ่ายปฏิบัติการ: ส่งมอบบริการ',m:'ฝ่ายปฏิบัติการ: ผลิต คลัง และซ่อมบำรุง'},c:'ฝ่ายปฏิบัติการ',e:'Operations'},
+{id:'QA',n:'ฝ่ายควบคุมคุณภาพ (QA/QC)',e:'Quality',rec:'m'},
+{id:'CS',n:'ฝ่ายบริการลูกค้า',e:'Customer Service',rec:'ts'},
+{id:'MKT',n:'ฝ่ายการตลาด',e:'Marketing',rec:''},
+{id:'IT',n:'ฝ่ายไอที',e:'IT',rec:'s'},
+{id:'ADM',n:'ฝ่ายบริหารทั่วไปและธุรการ',e:'General Admin',rec:'tsm'}];
+/* [code, name, english, purpose, owner, stakeholders, priority (one digit = all types, or 3 digits for trading/service/manufacturing; 0 = not applicable), legal] */
+const R=[
+['FND-01','ตารางอำนาจอนุมัติ','Delegation of Authority / Approval Matrix','กำหนดว่าใครอนุมัติอะไรได้ในวงเงินเท่าไร เป็นเอกสารแม่ที่ทุก SOP อ้างอิง ป้องกันการอนุมัติข้ามขั้นและเงินรั่วไหล','กรรมการผู้จัดการ','ผู้จัดการทุกแผนก|ฝ่ายบัญชีและการเงิน|ผู้สอบบัญชี','1'],
+['FND-02','การจัดทำ ทบทวน และควบคุมเอกสาร SOP','SOP of SOPs / Document Control','กำหนดรูปแบบ รหัสเอกสาร ขั้นตอนอนุมัติ การแจกจ่าย และรอบทบทวน ให้ทุกแผนกเขียนแบบเดียวกันและใช้ฉบับล่าสุดเสมอ','ผู้จัดการฝ่ายบริหาร / ผู้ประสานงานระบบเอกสาร','หัวหน้าทุกแผนก|กรรมการผู้จัดการ','1'],
+['FND-03','ผังองค์กรและคำบรรยายลักษณะงาน','Org Chart & Job Description','ระบุสายบังคับบัญชาและหน้าที่ของแต่ละตำแหน่ง เพื่อกำหนด Owner ของ SOP ได้ชัด ไม่มีงานตกหล่นหรือซ้ำซ้อน','ผู้จัดการฝ่ายบุคคล','กรรมการผู้จัดการ|หัวหน้าทุกแผนก','1'],
+['FND-04','แผนผังกระบวนการหลักขององค์กร','Process Map / Value Chain','แสดงการไหลของงานตั้งแต่รับคำสั่งซื้อจนรับเงิน ใช้หาจุดส่งต่อระหว่างแผนกที่ต้องมี SOP กำกับ','กรรมการผู้จัดการ','หัวหน้าทุกแผนก','1'],
+['SAL-01','การเสนอราคาและการอนุมัติส่วนลด','Quotation & Discount Approval','กำหนดโครงสร้างราคา การออกใบเสนอราคา และเพดานส่วนลดตามระดับตำแหน่ง เพื่อรักษากำไรขั้นต้น','ผู้จัดการฝ่ายขาย','พนักงานขาย|ฝ่ายบัญชีและการเงิน|กรรมการผู้จัดการ','1'],
+['SAL-02','การรับคำสั่งซื้อและเปิดใบสั่งขาย','Sales Order Processing','ตรวจ PO ลูกค้า ยืนยันสต็อก กำลังผลิต และวันส่งก่อนรับปากลูกค้า แล้วส่งข้อมูลครบถ้วนให้ฝ่ายปฏิบัติการ','ผู้จัดการฝ่ายขาย','ธุรการขาย|ฝ่ายปฏิบัติการ|ฝ่ายบัญชีและการเงิน','101'],
+['SAL-03','การยืนยันขอบเขตงานและทำสัญญาบริการ','Scope of Work & Service Agreement','กำหนดขอบเขตงาน ระดับบริการ (SLA) งวดงาน และเงื่อนไขชำระเงินให้ชัดก่อนเริ่มงาน ลดข้อพิพาทเรื่องงานเกินขอบเขต','ผู้จัดการฝ่ายขาย','ฝ่ายปฏิบัติการ|ฝ่ายบัญชีและการเงิน|กรรมการผู้จัดการ','010'],
+['SAL-04','การเปิดบัญชีลูกค้าใหม่และกำหนดวงเงินเครดิต','Customer Onboarding & Credit Limit','เก็บเอกสารลูกค้า ตรวจสอบฐานะ และอนุมัติวงเงินและเครดิตเทอม เพื่อลดหนี้สูญ','ผู้จัดการฝ่ายขาย','ฝ่ายบัญชีและการเงิน (ลูกหนี้)|กรรมการผู้จัดการ','1'],
+['SAL-05','การรับคืนสินค้า ยกเลิกคำสั่งซื้อ และการออกใบลดหนี้','Return, Cancellation & Credit Note','กำหนดเงื่อนไขและผู้อนุมัติการคืนสินค้าหรือยกเลิกงาน ให้สต็อกและบัญชีตรงกันทุกครั้ง','ผู้จัดการฝ่ายขาย','ฝ่ายปฏิบัติการ / คลังสินค้า|ฝ่ายควบคุมคุณภาพ|ฝ่ายบัญชีและการเงิน','2'],
+['SAL-06','การทบทวนสัญญาและเงื่อนไขการขายก่อนลงนาม','Contract Review','ตรวจเงื่อนไขค่าปรับ การรับประกัน และความรับผิด ก่อนลงนามกับลูกค้ารายใหญ่หรืองานโครงการ','ผู้จัดการฝ่ายขาย','กรรมการผู้จัดการ|ที่ปรึกษากฎหมาย|ฝ่ายบัญชีและการเงิน','202'],
+['SAL-07','การบริหารโอกาสการขายในระบบ CRM','Pipeline & CRM Management','กำหนดการบันทึกลูกค้าเป้าหมาย สถานะดีล และการติดตาม ให้คาดการณ์ยอดขายได้และข้อมูลไม่ติดตัวพนักงาน','ผู้จัดการฝ่ายขาย','พนักงานขาย|ฝ่ายการตลาด','2'],
+['SAL-08','การพยากรณ์ยอดขายและส่งต่อแผนให้จัดซื้อและผลิต','Sales Forecast & S&OP Input','ส่งประมาณการยอดขายรายเดือนให้ฝ่ายจัดซื้อและวางแผนผลิต ลดสินค้าขาดหรือค้างสต็อก','ผู้จัดการฝ่ายขาย','ฝ่ายจัดซื้อ|ฝ่ายปฏิบัติการ (วางแผนผลิต)|กรรมการผู้จัดการ','232'],
+['SAL-09','การตั้งเป้าหมายการขายและคำนวณค่าคอมมิชชั่น','Sales Target & Commission','กำหนดสูตรคอมมิชชั่น เงื่อนไขการจ่าย เช่น จ่ายเมื่อเก็บเงินได้ และรอบคำนวณให้โปร่งใส','ผู้จัดการฝ่ายขาย','ฝ่ายบุคคล|ฝ่ายบัญชีและการเงิน|กรรมการผู้จัดการ','3'],
+['PUR-01','การขอซื้อและการออกใบสั่งซื้อ','Purchase Requisition to PO','กำหนดขั้นตอนตั้งแต่ใบขอซื้อจนออก PO ตามตารางอำนาจอนุมัติ ป้องกันการซื้อนอกระบบ','ผู้จัดการฝ่ายจัดซื้อ','แผนกผู้ขอซื้อ|ฝ่ายบัญชีและการเงิน|ผู้มีอำนาจอนุมัติ','1'],
+['PUR-02','การคัดเลือกและขึ้นทะเบียนผู้ขาย','Supplier Selection & Approved Vendor List','กำหนดเกณฑ์คัดเลือกผู้ขายด้านคุณภาพ ราคา การส่งมอบ และเอกสารภาษี แล้วจัดทำทะเบียนผู้ขายที่อนุมัติ','ผู้จัดการฝ่ายจัดซื้อ','ฝ่ายควบคุมคุณภาพ|ฝ่ายบัญชีและการเงิน|ผู้ใช้งาน','1'],
+['PUR-03','การเปรียบเทียบราคาและการต่อรอง','Request for Quotation & Price Comparison','กำหนดจำนวนใบเสนอราคาขั้นต่ำตามวงเงินและหลักฐานการเปรียบเทียบ ให้ได้ต้นทุนดีที่สุดและตรวจสอบได้','ผู้จัดการฝ่ายจัดซื้อ','แผนกผู้ขอซื้อ|ผู้มีอำนาจอนุมัติ','122'],
+['PUR-04','การวางแผนสั่งซื้อและกำหนดจุดสั่งซื้อซ้ำ','Replenishment & Reorder Point','กำหนดสต็อกขั้นต่ำ จุดสั่งซื้อ และปริมาณสั่งต่อครั้งของสินค้าหรือวัตถุดิบหลัก ลดของขาดและเงินจมในสต็อก','ผู้จัดการฝ่ายจัดซื้อ','คลังสินค้า|ฝ่ายขาย|ฝ่ายปฏิบัติการ (วางแผนผลิต)','102'],
+['PUR-05','การติดตามคำสั่งซื้อและการจับคู่เอกสาร 3 ทาง','PO Follow-up & 3-Way Matching','ติดตามวันส่ง และจับคู่ PO ใบรับสินค้าหรือใบตรวจรับงาน กับใบแจ้งหนี้ก่อนตั้งหนี้ ป้องกันการจ่ายเกินหรือจ่ายซ้ำ','ผู้จัดการฝ่ายจัดซื้อ','คลังสินค้า|แผนกผู้ใช้งาน|ฝ่ายบัญชีและการเงิน (เจ้าหนี้)','2'],
+['PUR-06','การจ้างผู้รับเหมาช่วงและผู้ให้บริการภายนอก','Subcontractor & Outsourcing Management','กำหนดการคัดเลือก ทำสัญญา และควบคุมงานผู้รับเหมาช่วง ให้งานที่ถึงมือลูกค้าได้มาตรฐานบริษัท','ผู้จัดการฝ่ายจัดซื้อ','ฝ่ายปฏิบัติการ|ฝ่ายควบคุมคุณภาพ|ฝ่ายบัญชีและการเงิน','023'],
+['PUR-07','การจัดซื้อเร่งด่วน','Emergency Purchase','กำหนดกรณีที่ซื้อเร่งด่วนได้ ผู้อนุมัติ และการทำเอกสารย้อนหลังภายในกำหนด ไม่ให้กลายเป็นช่องโหว่','ผู้จัดการฝ่ายจัดซื้อ','ผู้มีอำนาจอนุมัติ|ฝ่ายบัญชีและการเงิน','2'],
+['PUR-08','การประเมินผลผู้ขาย','Supplier Performance Evaluation','ประเมินผู้ขายด้านคุณภาพ การส่งตรงเวลา และราคาเป็นรอบ เพื่อคงไว้ ให้ปรับปรุง หรือตัดออกจากทะเบียน','ผู้จัดการฝ่ายจัดซื้อ','ฝ่ายควบคุมคุณภาพ|คลังสินค้า|แผนกผู้ใช้งาน','232'],
+['PUR-09','การนำเข้าสินค้าและพิธีการศุลกากร (ถ้ามีการนำเข้า)','Import & Customs Clearance','กำหนดขั้นตอนชำระเงินต่างประเทศ ประสานตัวแทนออกของ และเก็บใบขนสินค้า ให้คำนวณต้นทุนนำเข้าและภาษีอากรได้ถูกต้อง','เจ้าหน้าที่จัดซื้อต่างประเทศ','ตัวแทนออกของ (Shipping)|ฝ่ายบัญชีและการเงิน|คลังสินค้า','303',1],
+['PUR-10','จรรยาบรรณจัดซื้อและการป้องกันผลประโยชน์ทับซ้อน','Procurement Ethics & Conflict of Interest','กำหนดข้อห้ามรับของขวัญ การเปิดเผยความสัมพันธ์กับผู้ขาย และการหมุนเวียนผู้ติดต่อ เพื่อป้องกันการทุจริต','ผู้จัดการฝ่ายจัดซื้อ','กรรมการผู้จัดการ|ฝ่ายบุคคล','3'],
+['FIN-01','การวางบิล รับชำระ และติดตามหนี้','Billing, Collection & AR Follow-up','กำหนดรอบวางบิล การออกใบกำกับภาษีและใบเสร็จ และขั้นตอนทวงถามตามอายุหนี้ ให้เงินเข้าตรงเวลา','ผู้จัดการฝ่ายบัญชีและการเงิน','ฝ่ายขาย|เจ้าหน้าที่ลูกหนี้|กรรมการผู้จัดการ','1'],
+['FIN-02','การตั้งหนี้และการจ่ายเงิน','Accounts Payable & Payment Run','กำหนดเอกสารประกอบการจ่าย รอบจ่าย และผู้มีอำนาจลงนาม แยกหน้าที่ผู้ตั้งหนี้ ผู้อนุมัติ และผู้จ่ายออกจากกัน','ผู้จัดการฝ่ายบัญชีและการเงิน','ฝ่ายจัดซื้อ|ผู้มีอำนาจลงนาม|ผู้ขาย','1'],
+['FIN-03','การหักภาษี ณ ที่จ่าย และการยื่นแบบภาษี','Tax Compliance (VAT & WHT)','กำหนดผู้รับผิดชอบและปฏิทินยื่นแบบ ภ.พ.30 ภ.ง.ด.1, 3, 53 และการออกหนังสือรับรองการหักภาษี ป้องกันเงินเพิ่มและเบี้ยปรับ','ผู้จัดการฝ่ายบัญชีและการเงิน','ฝ่ายบุคคล (ภ.ง.ด.1)|ฝ่ายจัดซื้อ|สำนักงานบัญชี / ผู้สอบบัญชี','1',1],
+['FIN-04','เงินสดย่อยและการเบิกค่าใช้จ่ายพนักงาน','Petty Cash & Expense Reimbursement','กำหนดวงเงิน เอกสารที่ใช้ได้ และรอบเติมเงินสดย่อย รวมถึงการเบิกค่าเดินทางและเงินทดรองจ่าย','ผู้จัดการฝ่ายบัญชีและการเงิน','พนักงานทุกแผนก|ผู้มีอำนาจอนุมัติ','1'],
+['FIN-05','การกระทบยอดธนาคารและบริหารกระแสเงินสด','Bank Reconciliation & Cash Flow','กระทบยอดเงินฝากทุกบัญชีเป็นรอบ และจัดทำประมาณการเงินสดล่วงหน้า ให้เห็นปัญหาสภาพคล่องก่อนเกิดจริง','ผู้จัดการฝ่ายบัญชีและการเงิน','กรรมการผู้จัดการ','2'],
+['FIN-06','การปิดบัญชีรายเดือนและรายงานการเงินผู้บริหาร','Month-end Closing & Management Report','กำหนดเส้นตายส่งเอกสารของแต่ละแผนกและลำดับงานปิดบัญชี ให้ผู้บริหารได้งบภายในวันที่กำหนดทุกเดือน','ผู้จัดการฝ่ายบัญชีและการเงิน','หัวหน้าทุกแผนก|กรรมการผู้จัดการ|ผู้สอบบัญชี','2'],
+['FIN-07','การตรวจนับและตีราคาสินค้าคงเหลือ','Inventory Count & Valuation','กำหนดวิธีตรวจนับ การปรับปรุงผลต่าง และวิธีตีราคาสินค้าคงเหลือ ให้ตัวเลขในงบตรงกับของจริง','ผู้จัดการฝ่ายบัญชีและการเงิน','คลังสินค้า|ฝ่ายปฏิบัติการ|ผู้สอบบัญชี','202'],
+['FIN-08','การคำนวณต้นทุนการผลิต','Product Costing','กำหนดวิธีปันส่วนวัตถุดิบ ค่าแรง และโสหุ้ยการผลิตเข้าสินค้า ใช้ตั้งราคาขายและวัดกำไรรายสินค้า','นักบัญชีต้นทุน','ฝ่ายผลิต|ฝ่ายจัดซื้อ|ฝ่ายขาย','002'],
+['FIN-09','การรับรู้รายได้ตามงวดงานและต้นทุนรายโครงการ','Project Revenue & Cost Tracking','กำหนดการรับรู้รายได้ตามความสำเร็จของงานหรืองวดสัญญา และเก็บต้นทุนรายโครงการ ให้รู้กำไรของแต่ละงาน','ผู้จัดการฝ่ายบัญชีและการเงิน','ฝ่ายปฏิบัติการ|ฝ่ายขาย','020'],
+['FIN-10','การจัดทำงบประมาณและติดตามผลต่าง','Budgeting & Variance Analysis','กำหนดปฏิทินจัดทำงบประมาณประจำปี และการทบทวนผลต่างรายเดือนร่วมกับหัวหน้าแผนก','ผู้จัดการฝ่ายบัญชีและการเงิน','หัวหน้าทุกแผนก|กรรมการผู้จัดการ','3'],
+['FIN-11','ทะเบียนทรัพย์สินถาวรและค่าเสื่อมราคา','Fixed Asset Register','กำหนดการขึ้นทะเบียน ติดรหัส ตรวจนับ และตัดจำหน่ายทรัพย์สิน ให้ทะเบียนตรงกับของจริง','ผู้จัดการฝ่ายบัญชีและการเงิน','ฝ่ายบริหารทั่วไป|ฝ่ายไอที|ฝ่ายซ่อมบำรุง','3'],
+['HR-01','การสรรหาและคัดเลือกพนักงาน','Recruitment & Selection','กำหนดขั้นตอนขออัตรากำลัง การอนุมัติ การสัมภาษณ์ และการเสนอจ้าง ให้ได้คนตรงตำแหน่งในงบที่อนุมัติ','ผู้จัดการฝ่ายบุคคล','หัวหน้าแผนกต้นสังกัด|กรรมการผู้จัดการ','1'],
+['HR-02','การรับพนักงานใหม่และปฐมนิเทศ','Onboarding & Orientation','ทำสัญญาจ้าง แจ้งเข้าประกันสังคม เตรียมอุปกรณ์และบัญชีระบบ และปฐมนิเทศ ให้พนักงานใหม่เริ่มงานได้ตั้งแต่วันแรก','ผู้จัดการฝ่ายบุคคล','หัวหน้างาน|ฝ่ายไอที|ฝ่ายบริหารทั่วไป|ฝ่ายบัญชีและการเงิน','1',1],
+['HR-03','การบันทึกเวลา การลา และการจ่ายเงินเดือน','Time, Leave & Payroll','กำหนดการบันทึกเวลา โอที การลา และรอบปิดเงินเดือน รวมการนำส่งประกันสังคมและภาษีหัก ณ ที่จ่าย ให้จ่ายถูกต้องตรงเวลา','ผู้จัดการฝ่ายบุคคล','ฝ่ายบัญชีและการเงิน|หัวหน้างาน','1',1],
+['HR-04','ข้อบังคับเกี่ยวกับการทำงานและการลงโทษทางวินัย','Work Rules & Disciplinary Procedure','กำหนดวันเวลาทำงาน วันหยุด การลา วินัยและโทษตามกฎหมายคุ้มครองแรงงาน (บังคับเมื่อมีลูกจ้างตั้งแต่ 10 คน) และขั้นตอนตักเตือนที่เป็นธรรม','ผู้จัดการฝ่ายบุคคล','กรรมการผู้จัดการ|หัวหน้าทุกแผนก','1',1],
+['HR-05','การทดลองงานและการประเมินผลการปฏิบัติงาน','Probation & Performance Appraisal','กำหนดเกณฑ์และรอบประเมินทั้งช่วงทดลองงานและประจำปี ใช้ปรับเงินเดือน เลื่อนตำแหน่ง และพัฒนาพนักงาน','ผู้จัดการฝ่ายบุคคล','หัวหน้างาน|กรรมการผู้จัดการ','2'],
+['HR-06','การพ้นสภาพพนักงาน','Offboarding (Resignation & Termination)','กำหนดขั้นตอนลาออกและเลิกจ้าง การคืนทรัพย์สิน การตัดสิทธิ์ระบบ และการคำนวณเงินที่ต้องจ่าย ลดความเสี่ยงข้อพิพาทแรงงาน','ผู้จัดการฝ่ายบุคคล','หัวหน้างาน|ฝ่ายไอที|ฝ่ายบัญชีและการเงิน','2',1],
+['HR-07','ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน','Occupational Safety & Health','จัดระบบความปลอดภัย แต่งตั้ง จป. อบรม และรายงานอุบัติเหตุ ตาม พ.ร.บ.ความปลอดภัยฯ พ.ศ. 2554','เจ้าหน้าที่ความปลอดภัย (จป.)','ฝ่ายบุคคล|ฝ่ายปฏิบัติการ|กรรมการผู้จัดการ','231',1],
+['HR-08','การฝึกอบรมและตารางทักษะพนักงาน','Training & Skill Matrix','สำรวจความต้องการอบรม จัดแผนรายปี และเก็บประวัติและตารางทักษะ ให้รู้ว่าใครทำงานไหนได้','ผู้จัดการฝ่ายบุคคล','หัวหน้าทุกแผนก','322'],
+['HR-09','การคุ้มครองข้อมูลส่วนบุคคลของพนักงานและผู้สมัคร','Employee Data Privacy (PDPA)','กำหนดการเก็บ ใช้ เปิดเผย และทำลายข้อมูลพนักงานและผู้สมัคร ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562','ผู้จัดการฝ่ายบุคคล','ฝ่ายไอที|เจ้าหน้าที่คุ้มครองข้อมูล (DPO)','2',1],
+['HR-10','การจ้างแรงงานรายวัน แรงงานผ่านผู้รับเหมา และแรงงานต่างด้าว (ถ้ามี)','Contingent & Migrant Workforce','กำหนดการจ้าง ตรวจใบอนุญาตทำงาน และดูแลสิทธิ์ตามกฎหมาย ป้องกันความเสี่ยงจากการจ้างผิดกฎหมาย','ผู้จัดการฝ่ายบุคคล','ฝ่ายปฏิบัติการ|ฝ่ายบัญชีและการเงิน','302',1],
+['HR-11','โครงสร้างค่าตอบแทนและสวัสดิการ','Compensation & Benefits','กำหนดกระบอกเงินเดือนตามระดับงาน หลักการขึ้นเงินเดือน และสวัสดิการ ให้เป็นธรรมและแข่งขันได้','ผู้จัดการฝ่ายบุคคล','กรรมการผู้จัดการ|ฝ่ายบัญชีและการเงิน','3'],
+['OPS-T01','การรับสินค้าเข้าคลังและตรวจสอบ','Goods Receiving & Inspection','ตรวจจำนวน สภาพ และล็อตเทียบกับ PO ก่อนรับเข้า และบันทึกเข้าระบบภายในวันเดียวกัน','หัวหน้าคลังสินค้า','ฝ่ายจัดซื้อ|ฝ่ายควบคุมคุณภาพ|ฝ่ายบัญชีและการเงิน','100'],
+['OPS-T02','การจัดเก็บและควบคุมสต็อก (FIFO / FEFO)','Storage & Stock Control','กำหนดผังพื้นที่ ตำแหน่งจัดเก็บ และหลักการหมุนเวียนสินค้า ให้หาของเจอเร็วและลดสินค้าเสื่อมหรือหมดอายุ','หัวหน้าคลังสินค้า','ฝ่ายจัดซื้อ|ฝ่ายบัญชีและการเงิน','100'],
+['OPS-T03','การหยิบ แพ็ค และจ่ายสินค้า','Picking, Packing & Dispatch','กำหนดขั้นตอนจากใบสั่งขายจนสินค้าขึ้นรถ ตรวจสองชั้นก่อนปล่อยของ และแนบเอกสารส่งของให้ครบ','หัวหน้าคลังสินค้า','ฝ่ายขาย|ฝ่ายขนส่ง|ฝ่ายบัญชีและการเงิน','100'],
+['OPS-T04','การจัดส่งและยืนยันการรับสินค้า','Delivery & Proof of Delivery','วางแผนเส้นทาง เลือกขนส่ง และเก็บหลักฐานการรับสินค้าที่ลูกค้าลงนาม ใช้ประกอบการวางบิล','หัวหน้าขนส่ง / โลจิสติกส์','ฝ่ายขาย|ลูกค้า|ฝ่ายบัญชีและการเงิน','200'],
+['OPS-T05','การตรวจนับสต็อกหมุนเวียนและประจำปี','Cycle Count & Stocktake','กำหนดความถี่ตรวจนับตามกลุ่มสินค้า (ABC) วิธีหาสาเหตุผลต่าง และผู้อนุมัติการปรับยอด','หัวหน้าคลังสินค้า','ฝ่ายบัญชีและการเงิน|ผู้สอบบัญชี','200'],
+['OPS-T06','การจัดการสินค้าชำรุด หมดอายุ และการตัดจำหน่าย','Damaged, Expired Goods & Write-off','กำหนดการกักแยก การขอคืนผู้ขาย และการขออนุมัติตัดจำหน่าย ให้มีหลักฐานทางบัญชีและภาษีครบ','หัวหน้าคลังสินค้า','ฝ่ายขาย|ฝ่ายบัญชีและการเงิน|กรรมการผู้จัดการ','200'],
+['OPS-T07','ความปลอดภัยในคลังและการใช้รถยก','Warehouse Safety & Forklift Operation','กำหนดกฎการซ้อนสินค้า การใช้รถยกโดยผู้ผ่านการอบรม และการตรวจสภาพอุปกรณ์ก่อนใช้งาน','หัวหน้าคลังสินค้า','เจ้าหน้าที่ความปลอดภัย (จป.)|ฝ่ายบุคคล','200',1],
+['OPS-T08','ตัวชี้วัดคลังและการจัดส่ง','Warehouse & Delivery KPI','วัดความแม่นยำสต็อก การส่งครบตรงเวลา (OTIF) และต้นทุนขนส่งต่อหน่วย เพื่อปรับปรุงต่อเนื่อง','หัวหน้าคลังสินค้า','ฝ่ายขาย|กรรมการผู้จัดการ','300'],
+['OPS-S01','การรับงานและวางแผนการให้บริการ','Job Intake, Scheduling & Kick-off','แปลงสัญญาเป็นแผนงาน ทีม และกำหนดการ พร้อมประชุมเริ่มงานกับลูกค้าให้เข้าใจขอบเขตตรงกัน','ผู้จัดการฝ่ายปฏิบัติการ','ฝ่ายขาย|หัวหน้าทีมบริการ|ลูกค้า','010'],
+['OPS-S02','มาตรฐานขั้นตอนการให้บริการหลัก','Service Delivery Standard','เขียนขั้นตอนและเช็กลิสต์ของบริการหลักแต่ละประเภท ให้ลูกค้าได้คุณภาพเท่ากันไม่ว่าใครเป็นผู้ให้บริการ','ผู้จัดการฝ่ายปฏิบัติการ','หัวหน้าทีมบริการ|พนักงานบริการ|ฝ่ายควบคุมคุณภาพ','010'],
+['OPS-S03','การส่งมอบงานและการตรวจรับจากลูกค้า','Handover & Customer Sign-off','กำหนดเอกสารส่งมอบและการลงนามตรวจรับแต่ละงวด ซึ่งเป็นหลักฐานสำหรับวางบิล','ผู้จัดการฝ่ายปฏิบัติการ','ลูกค้า|ฝ่ายขาย|ฝ่ายบัญชีและการเงิน','010'],
+['OPS-S04','การจัดการคำขอเปลี่ยนแปลงขอบเขตงาน','Change Request & Variation Order','บันทึก ประเมินผลกระทบ และขออนุมัติราคาเพิ่มก่อนทำงานนอกขอบเขต ป้องกันงานฟรีที่กินกำไร','ผู้จัดการฝ่ายปฏิบัติการ','ฝ่ายขาย|ฝ่ายบัญชีและการเงิน|ลูกค้า','020'],
+['OPS-S05','การจัดการเหตุขัดข้องและการยกระดับปัญหาตาม SLA','Incident & Escalation','กำหนดระดับความรุนแรง เวลาตอบสนอง และสายการยกระดับ เมื่อบริการมีปัญหาหรือไม่เป็นไปตามระดับบริการ','ผู้จัดการฝ่ายปฏิบัติการ','ฝ่ายบริการลูกค้า|กรรมการผู้จัดการ','020'],
+['OPS-S06','การจัดสรรทรัพยากรและบันทึกเวลาทำงานรายโครงการ','Resource Planning & Timesheet','วางแผนกำลังคนข้ามโครงการและเก็บชั่วโมงทำงานจริง เพื่อคิดต้นทุนและตั้งราคางานถัดไปได้แม่นขึ้น','ผู้จัดการฝ่ายปฏิบัติการ','ฝ่ายบุคคล|ฝ่ายบัญชีและการเงิน','020'],
+['OPS-S07','การดูแลเครื่องมือ อุปกรณ์ และวัสดุสิ้นเปลืองหน้างาน','Tools & Consumables Control','กำหนดการเบิก คืน ตรวจสภาพ และทดแทนอุปกรณ์ที่ทีมใช้ให้บริการ','หัวหน้าทีมบริการ','ฝ่ายจัดซื้อ|ฝ่ายบัญชีและการเงิน','030'],
+['OPS-S08','การวัดความพึงพอใจและปรับปรุงบริการ','Customer Satisfaction & Service Improvement','เก็บคะแนนความพึงพอใจหลังส่งมอบงาน วิเคราะห์ข้อร้องเรียนซ้ำ และกำหนดแผนปรับปรุง','ผู้จัดการฝ่ายปฏิบัติการ','ฝ่ายขาย|ฝ่ายการตลาด|ฝ่ายบริการลูกค้า','030'],
+['OPS-S09','การบันทึกองค์ความรู้และบทเรียนจากงาน','Knowledge Base & Lessons Learned','สรุปปัญหาและวิธีแก้หลังจบงานลงคลังความรู้กลาง ลดการพึ่งพาคนเก่งเพียงไม่กี่คน','ผู้จัดการฝ่ายปฏิบัติการ','หัวหน้าทีมบริการ|ฝ่ายบุคคล','030'],
+['OPS-M01','การวางแผนและควบคุมการผลิต','Production Planning & Control','แปลงคำสั่งซื้อและพยากรณ์เป็นแผนผลิต คำนวณความต้องการวัตถุดิบ และติดตามความคืบหน้ารายวัน','ผู้จัดการฝ่ายผลิต','ฝ่ายขาย|ฝ่ายจัดซื้อ|คลังสินค้า','001'],
+['OPS-M02','วิธีการทำงานมาตรฐานประจำกระบวนการ','Work Instruction per Process','ขั้นตอนทำงานหน้าเครื่องพร้อมภาพประกอบ ค่าตั้งเครื่อง และจุดตรวจ ให้ทุกกะผลิตได้เหมือนกัน','ผู้จัดการฝ่ายผลิต','หัวหน้าไลน์ผลิต|ฝ่ายควบคุมคุณภาพ|ฝ่ายวิศวกรรม','001'],
+['OPS-M03','การรับ จัดเก็บ และเบิกจ่ายวัตถุดิบ','Raw Material Receiving, Storage & Issue','ตรวจรับวัตถุดิบเทียบ PO จัดเก็บตามล็อต และเบิกจ่ายตามใบสั่งผลิต ให้ต้นทุนและสต็อกตรงกัน','หัวหน้าคลังสินค้า','ฝ่ายจัดซื้อ|ฝ่ายควบคุมคุณภาพ|ฝ่ายผลิต','001'],
+['OPS-M04','ความปลอดภัยในการทำงานกับเครื่องจักร','Machine Safety (LOTO & PPE)','กำหนดการตัดแยกพลังงานก่อนซ่อมหรือทำความสะอาด การใช้อุปกรณ์ป้องกัน และการหยุดเครื่องฉุกเฉิน','ผู้จัดการฝ่ายผลิต','เจ้าหน้าที่ความปลอดภัย (จป.)|ฝ่ายซ่อมบำรุง|ฝ่ายบุคคล','001',1],
+['OPS-M05','การรับสินค้าสำเร็จรูปเข้าคลังและการจัดส่ง','Finished Goods Receipt & Dispatch','รับสินค้าที่ผ่าน QC เข้าคลัง จัดเก็บ และจ่ายตามใบสั่งขาย พร้อมเอกสารส่งมอบครบ','หัวหน้าคลังสินค้า','ฝ่ายผลิต|ฝ่ายควบคุมคุณภาพ|ฝ่ายขาย','002'],
+['OPS-M06','การบำรุงรักษาเครื่องจักรเชิงป้องกัน','Preventive Maintenance','จัดตารางบำรุงรักษา เช็กลิสต์ และบันทึกประวัติเครื่อง ลดเครื่องเสียกะทันหันที่ทำให้ส่งของไม่ทัน','หัวหน้าฝ่ายซ่อมบำรุง','ฝ่ายผลิต|ฝ่ายจัดซื้อ (อะไหล่)|ฝ่ายบัญชีและการเงิน','002'],
+['OPS-M07','การควบคุมของเสีย งานซ่อม และผลได้การผลิต','Scrap, Rework & Yield Control','บันทึกของเสียตามสาเหตุ ขั้นตอนอนุมัติงานซ่อม และวัดผลได้ (Yield) เพื่อลดต้นทุนแฝง','ผู้จัดการฝ่ายผลิต','ฝ่ายควบคุมคุณภาพ|นักบัญชีต้นทุน','002'],
+['OPS-M08','การจัดการกากของเสียอุตสาหกรรมและสิ่งแวดล้อม','Industrial Waste & Environment','กำหนดการคัดแยก จัดเก็บ และส่งกำจัดกากของเสียผ่านผู้รับบำบัดที่ได้รับอนุญาต พร้อมรายงานตามที่กรมโรงงานอุตสาหกรรมกำหนด','ผู้จัดการโรงงาน','ฝ่ายผลิต|ฝ่ายจัดซื้อ|กรรมการผู้จัดการ','002',1],
+['OPS-M09','การเปลี่ยนรุ่นการผลิตและการเคลียร์ไลน์','Changeover & Line Clearance','ขั้นตอนเปลี่ยนรุ่นสินค้าให้เร็วและไม่ปะปน ตรวจเคลียร์ไลน์ก่อนเริ่มรุ่นใหม่','ผู้จัดการฝ่ายผลิต','หัวหน้าไลน์ผลิต|ฝ่ายควบคุมคุณภาพ','003'],
+['OPS-M10','กิจกรรม 5ส และการปรับปรุงต่อเนื่อง','5S & Kaizen','กำหนดมาตรฐานพื้นที่ รอบตรวจ 5ส และช่องทางเสนอไอเดียปรับปรุงงานจากพนักงาน','ผู้จัดการฝ่ายผลิต','ทุกแผนกในโรงงาน|ฝ่ายบุคคล','003'],
+['OPS-M11','การรายงานผลการผลิตและประสิทธิผลเครื่องจักร (OEE)','Production Reporting & OEE','เก็บข้อมูลเวลาหยุดเครื่อง ความเร็ว และของดี เพื่อหาจุดสูญเสียที่ใหญ่ที่สุดในสายการผลิต','ผู้จัดการฝ่ายผลิต','ฝ่ายซ่อมบำรุง|ฝ่ายควบคุมคุณภาพ|กรรมการผู้จัดการ','003'],
+['QA-01','การตรวจรับวัตถุดิบและสินค้าเข้า','Incoming Quality Control','กำหนดแผนสุ่มตัวอย่าง เกณฑ์ยอมรับ และการแจ้งผู้ขายเมื่อของไม่ผ่าน ก่อนของเสียเข้าสายการผลิตหรือถึงมือลูกค้า','หัวหน้าฝ่ายควบคุมคุณภาพ','ฝ่ายจัดซื้อ|คลังสินค้า|ผู้ขาย','201'],
+['QA-02','การตรวจระหว่างผลิตและก่อนส่งมอบ','In-process & Final Inspection','กำหนดจุดตรวจ ความถี่ และบันทึกผล ตั้งแต่ชิ้นแรกของกะจนถึงก่อนปล่อยสินค้า','หัวหน้าฝ่ายควบคุมคุณภาพ','ฝ่ายผลิต|คลังสินค้า|ฝ่ายขาย','001'],
+['QA-03','การควบคุมสินค้าหรืองานที่ไม่เป็นไปตามข้อกำหนด','Nonconformance Control','กำหนดการชี้บ่ง กักแยก และตัดสินใจ ซ่อม ลดเกรด ทิ้ง หรือคืน ป้องกันของเสียหลุดไปถึงลูกค้า','ผู้จัดการฝ่ายควบคุมคุณภาพ','ฝ่ายผลิต / ปฏิบัติการ|คลังสินค้า|ฝ่ายขาย','221'],
+['QA-04','การแก้ไขและป้องกันปัญหาซ้ำ','Corrective & Preventive Action (CAPA / 8D)','วิเคราะห์สาเหตุราก กำหนดมาตรการ และติดตามผล เมื่อเกิดปัญหาคุณภาพหรือข้อร้องเรียนสำคัญ','ผู้จัดการฝ่ายควบคุมคุณภาพ','แผนกที่เกี่ยวข้องกับปัญหา|กรรมการผู้จัดการ','2'],
+['QA-05','การตรวจประเมินมาตรฐานงานบริการ','Service Quality Audit','สุ่มตรวจงานบริการเทียบกับมาตรฐานและเช็กลิสต์ แล้วแจ้งผลให้ทีมปรับปรุง','ผู้จัดการฝ่ายควบคุมคุณภาพ','ฝ่ายปฏิบัติการ|หัวหน้าทีมบริการ','020'],
+['QA-06','การสอบเทียบเครื่องมือวัด','Calibration Control','จัดทะเบียนเครื่องมือวัด รอบสอบเทียบ และการจัดการเมื่อผลสอบเทียบไม่ผ่าน ให้ผลตรวจเชื่อถือได้','หัวหน้าฝ่ายควบคุมคุณภาพ','ฝ่ายผลิต|ฝ่ายซ่อมบำรุง|หน่วยสอบเทียบภายนอก','302'],
+['QA-07','การสอบกลับย้อนหลังและการเรียกคืนสินค้า','Traceability & Product Recall','บันทึกล็อตตั้งแต่วัตถุดิบถึงลูกค้า และซ้อมแผนเรียกคืน เพื่อจำกัดความเสียหายเมื่อพบปัญหา','ผู้จัดการฝ่ายควบคุมคุณภาพ','ฝ่ายผลิต|คลังสินค้า|ฝ่ายขาย|กรรมการผู้จัดการ','302'],
+['QA-08','การตรวจติดตามระบบคุณภาพภายใน','Internal Quality Audit','ตรวจว่าทุกแผนกปฏิบัติตาม SOP จริงเป็นรอบ และติดตามการแก้ไขข้อบกพร่อง เตรียมพร้อมการรับรอง ISO 9001','ผู้จัดการฝ่ายควบคุมคุณภาพ','หัวหน้าทุกแผนก|กรรมการผู้จัดการ','3'],
+['MKT-01','การตรวจและอนุมัติสื่อก่อนเผยแพร่','Content Approval & Brand Guideline','ตรวจข้อความ ราคา และข้อกล่าวอ้างในโฆษณาก่อนเผยแพร่ ให้ถูกต้อง ตรงแบรนด์ และไม่ขัดกฎหมายคุ้มครองผู้บริโภค','ผู้จัดการฝ่ายการตลาด','ฝ่ายขาย|กรรมการผู้จัดการ|ที่ปรึกษากฎหมาย','1',1],
+['MKT-02','การส่งต่อลูกค้าเป้าหมายให้ฝ่ายขาย','Lead Management & Handover','กำหนดเกณฑ์คัดกรองลูกค้าเป้าหมาย เวลาส่งต่อ และการติดตามผล ไม่ให้ลีดที่ลงทุนหามาหลุดหาย','ผู้จัดการฝ่ายการตลาด','ฝ่ายขาย','1'],
+['MKT-03','การวางแผนการตลาดและอนุมัติงบแคมเปญ','Marketing Plan & Campaign Budget','จัดแผนการตลาดรายปีหรือรายไตรมาส และขั้นตอนขออนุมัติงบแต่ละแคมเปญ','ผู้จัดการฝ่ายการตลาด','ฝ่ายขาย|ฝ่ายบัญชีและการเงิน|กรรมการผู้จัดการ','2'],
+['MKT-04','การจัดโปรโมชั่นและกำหนดเงื่อนไข','Promotion Setup','กำหนดการขออนุมัติโปรโมชั่น การตั้งค่าในระบบขาย และการแจ้งคลังและบัญชี ให้ราคาและสต็อกถูกต้อง','ผู้จัดการฝ่ายการตลาด','ฝ่ายขาย|ฝ่ายบัญชีและการเงิน|คลังสินค้า','232'],
+['MKT-05','การดูแลโซเชียลมีเดียและการรับมือกระแสเชิงลบ','Social Media & Crisis Response','กำหนดผู้มีสิทธิ์โพสต์ เวลาตอบกลับ และขั้นตอนยกระดับเมื่อเกิดกระแสเชิงลบ','ผู้จัดการฝ่ายการตลาด','ฝ่ายบริการลูกค้า|กรรมการผู้จัดการ','2'],
+['MKT-06','การขอความยินยอมและใช้ข้อมูลลูกค้าเพื่อการตลาด','Marketing Consent (PDPA)','กำหนดการขอและถอนความยินยอม และการใช้ข้อมูลลูกค้าส่งข่าวสาร ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล','ผู้จัดการฝ่ายการตลาด','ฝ่ายไอที|เจ้าหน้าที่คุ้มครองข้อมูล (DPO)','2',1],
+['MKT-07','การวัดผลแคมเปญและความคุ้มค่า','Campaign Measurement & ROI','กำหนดตัวชี้วัด วิธีเก็บข้อมูล และรูปแบบรายงานผลหลังจบแคมเปญ','ผู้จัดการฝ่ายการตลาด','ฝ่ายขาย|กรรมการผู้จัดการ','3'],
+['CS-01','การรับเรื่องและบันทึกคำขอจากทุกช่องทาง','Inquiry Intake & Ticket Logging','รวมทุกช่องทาง ทั้งโทรศัพท์ LINE และอีเมล เข้าระบบเดียว ระบุประเภทเรื่องและผู้รับผิดชอบ ไม่ให้เรื่องตกหล่น','หัวหน้าฝ่ายบริการลูกค้า','ฝ่ายขาย|ฝ่ายปฏิบัติการ','1'],
+['CS-02','การจัดการข้อร้องเรียนและการยกระดับ','Complaint Handling & Escalation','กำหนดระดับความรุนแรง เวลาตอบกลับ ผู้มีอำนาจชดเชย และการปิดเรื่องพร้อมแจ้งลูกค้า','หัวหน้าฝ่ายบริการลูกค้า','ฝ่ายควบคุมคุณภาพ|ฝ่ายปฏิบัติการ|กรรมการผู้จัดการ','1'],
+['CS-03','การรับประกันและการเคลมสินค้า','Warranty & Claims','กำหนดเงื่อนไขรับประกัน เอกสารที่ลูกค้าต้องใช้ และขั้นตอนตรวจสอบ ซ่อม หรือเปลี่ยน','หัวหน้าฝ่ายบริการลูกค้า','ฝ่ายควบคุมคุณภาพ|คลังสินค้า|ฝ่ายบัญชีและการเงิน','202'],
+['CS-04','มาตรฐานการสื่อสารและเวลาตอบกลับ','Communication Standard & Response SLA','กำหนดสคริปต์ น้ำเสียง และเวลาตอบกลับสูงสุดของแต่ละช่องทาง ให้ประสบการณ์ลูกค้าเท่ากัน','หัวหน้าฝ่ายบริการลูกค้า','ฝ่ายการตลาด|ฝ่ายขาย','2'],
+['CS-05','การติดตามความพึงพอใจหลังการขาย','After-sales Follow-up & CSAT','โทรหรือส่งแบบสอบถามหลังส่งมอบ วิเคราะห์ผล และส่งต่อประเด็นให้แผนกที่เกี่ยวข้อง','หัวหน้าฝ่ายบริการลูกค้า','ฝ่ายขาย|ฝ่ายปฏิบัติการ','3'],
+['IT-01','การสร้าง เปลี่ยน และยกเลิกสิทธิ์ผู้ใช้งาน','User Access Management','ผูกการให้และถอนสิทธิ์ระบบกับการเข้าออกของพนักงาน และทบทวนสิทธิ์เป็นรอบ ป้องกันคนลาออกยังเข้าระบบได้','หัวหน้าฝ่ายไอที','ฝ่ายบุคคล|หัวหน้าแผนก','1'],
+['IT-02','การสำรองและกู้คืนข้อมูล','Backup & Restore','กำหนดข้อมูลที่ต้องสำรอง ความถี่ ที่เก็บนอกสถานที่ และการทดสอบกู้คืนจริง','หัวหน้าฝ่ายไอที','ทุกแผนก|กรรมการผู้จัดการ','1'],
+['IT-03','การแจ้งปัญหาและให้บริการไอที','IT Helpdesk','กำหนดช่องทางแจ้งปัญหา ลำดับความสำคัญ และเวลาแก้ไขเป้าหมาย','หัวหน้าฝ่ายไอที','ทุกแผนก','2'],
+['IT-04','การรักษาความปลอดภัยสารสนเทศและการรับมือภัยไซเบอร์','Information Security & Incident Response','กำหนดนโยบายรหัสผ่าน การป้องกันมัลแวร์ และขั้นตอนเมื่อถูกโจมตีหรือข้อมูลรั่ว รวมการแจ้งเหตุตาม PDPA','หัวหน้าฝ่ายไอที','กรรมการผู้จัดการ|เจ้าหน้าที่คุ้มครองข้อมูล (DPO)','2',1],
+['IT-05','ทะเบียนทรัพย์สินไอทีและซอฟต์แวร์ลิขสิทธิ์','IT Asset & License Management','ขึ้นทะเบียนอุปกรณ์ ผู้ถือครอง และสิทธิ์ใช้ซอฟต์แวร์ ป้องกันการใช้ซอฟต์แวร์ละเมิดลิขสิทธิ์','หัวหน้าฝ่ายไอที','ฝ่ายบัญชีและการเงิน|ฝ่ายบริหารทั่วไป','2',1],
+['IT-06','การจัดเก็บข้อมูลจราจรคอมพิวเตอร์','Traffic Log Retention','จัดเก็บ Log การใช้งานอินเทอร์เน็ตไม่น้อยกว่า 90 วัน ตามกฎหมายว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์','หัวหน้าฝ่ายไอที','กรรมการผู้จัดการ','3',1],
+['IT-07','การควบคุมการเปลี่ยนแปลงระบบ','Change Management','ขออนุมัติ ทดสอบ และเตรียมแผนย้อนกลับก่อนแก้ไขระบบงานหลัก เช่น ERP','หัวหน้าฝ่ายไอที','ผู้ใช้งานระบบ|กรรมการผู้จัดการ','3'],
+['IT-08','แผนกู้คืนระบบเมื่อเกิดภัยพิบัติ','Disaster Recovery Plan','กำหนดระบบสำคัญ เวลากู้คืนเป้าหมาย และทีมรับผิดชอบเมื่อเกิดเหตุร้ายแรง','หัวหน้าฝ่ายไอที','กรรมการผู้จัดการ|ทุกแผนก','3'],
+['ADM-01','การลงนามเอกสารและการใช้ตราประทับบริษัท','Signing Authority & Company Seal','กำหนดผู้มีอำนาจลงนามตามหนังสือรับรองบริษัท การเก็บรักษาตราประทับ และทะเบียนคุมการใช้','ผู้จัดการฝ่ายบริหารทั่วไป','กรรมการผู้จัดการ|ฝ่ายบัญชีและการเงิน','1'],
+['ADM-02','ทะเบียนสัญญา ใบอนุญาต และเอกสารสำคัญทางกฎหมาย','Contract & License Register','รวบรวมสัญญา ใบอนุญาต และวันหมดอายุไว้ที่เดียว พร้อมแจ้งเตือนต่ออายุล่วงหน้า','ผู้จัดการฝ่ายบริหารทั่วไป','ทุกแผนกที่ทำสัญญา|ที่ปรึกษากฎหมาย','2',1],
+['ADM-03','นโยบายและการจัดการข้อมูลส่วนบุคคลระดับองค์กร','Corporate PDPA & Data Breach Response','จัดทำประกาศความเป็นส่วนตัว บันทึกรายการประมวลผล และขั้นตอนแจ้งเหตุละเมิดข้อมูลต่อ สคส. ภายใน 72 ชั่วโมง','เจ้าหน้าที่คุ้มครองข้อมูล (DPO)','ฝ่ายไอที|ฝ่ายบุคคล|ฝ่ายการตลาด','2',1],
+['ADM-04','แผนรับมือเหตุฉุกเฉินและความต่อเนื่องทางธุรกิจ','Emergency Response & BCP','กำหนดขั้นตอนอพยพ อัคคีภัย น้ำท่วม และการกลับมาดำเนินธุรกิจ พร้อมรอบซ้อมแผน','ผู้จัดการฝ่ายบริหารทั่วไป','เจ้าหน้าที่ความปลอดภัย (จป.)|ทุกแผนก|กรรมการผู้จัดการ','231',1],
+['ADM-05','การจัดการทรัพย์สินสำนักงาน ยานพาหนะ และวัสดุสิ้นเปลือง','Office Assets, Vehicles & Supplies','กำหนดการเบิกใช้ จองรถ บันทึกการใช้น้ำมัน และดูแลซ่อมบำรุงทรัพย์สินสำนักงาน','ผู้จัดการฝ่ายบริหารทั่วไป','ฝ่ายบัญชีและการเงิน|ทุกแผนก','3'],
+['ADM-06','งานสารบรรณและการรับส่งเอกสาร','Correspondence & Document Routing','ลงทะเบียนเอกสารเข้าออก การส่งต่อภายใน และการจัดเก็บหรือทำลายเอกสารตามอายุ','ผู้จัดการฝ่ายบริหารทั่วไป','ทุกแผนก','3'],
+['ADM-07','การประชุมผู้บริหารและติดตามตัวชี้วัดองค์กร','Management Review & KPI Tracking','กำหนดวาระ รอบการประชุม และรูปแบบรายงานตัวชี้วัดของทุกแผนก ให้ตัดสินใจจากข้อมูลชุดเดียวกัน','กรรมการผู้จัดการ','หัวหน้าทุกแผนก','3']
+];
+const QUESTIONS=['งานนี้เริ่มเมื่อไร อะไรเป็นตัวกระตุ้นให้เริ่ม','ใครทำอะไรบ้าง เรียงตามลำดับ','แต่ละขั้นใช้เอกสาร แบบฟอร์ม หรือระบบอะไร','จุดไหนต้องอนุมัติ ใครอนุมัติ ในวงเงินเท่าไร','ถ้าไม่ผ่านหรือมีปัญหา ต้องทำอย่างไร ย้อนกลับไปขั้นไหน','งานจบเมื่อไร ส่งต่อให้ใครหรือแผนกไหน','ข้อผิดพลาดที่เกิดบ่อยคืออะไร ป้องกันอย่างไร','แต่ละขั้นควรใช้เวลาเท่าไร วัดผลอย่างไร'];
+const CHECKS=[
+['วัตถุประสงค์',d=>d.purpose.trim().length>10],
+['ขอบเขต',d=>d.scope.trim().length>10],
+['บทบาทและหน้าที่',d=>d.roles.trim().length>5],
+['ขั้นตอนอย่างน้อย 3 ขั้น',d=>d.steps.filter(s=>s.what.trim()).length>=3],
+['ทุกขั้นตอนระบุผู้รับผิดชอบ',d=>d.steps.length>0&&d.steps.every(s=>!s.what.trim()||s.who.trim())],
+['มีจุดอนุมัติหรือจุดตัดสินใจ',d=>d.steps.some(s=>s.dec)],
+['จุดควบคุมและตัวชี้วัด',d=>d.controls.trim().length>5],
+['ผู้จัดทำ ผู้ตรวจสอบ และผู้อนุมัติ',d=>!!(d.author.trim()&&d.reviewer.trim()&&d.approver.trim())]];
+const SECS=[['purpose','1. วัตถุประสงค์','ทำไมต้องมีขั้นตอนนี้ ป้องกันปัญหาอะไร'],['scope','2. ขอบเขต','ครอบคลุมงานไหน เริ่มและจบที่จุดใด ไม่รวมอะไร'],['defs','3. นิยามศัพท์','หนึ่งบรรทัดต่อหนึ่งคำ เช่น PR: ใบขอซื้อ'],['roles','4. ผู้รับผิดชอบ','หนึ่งบรรทัดต่อหนึ่งตำแหน่ง เช่น เจ้าหน้าที่จัดซื้อ: ออกใบสั่งซื้อ']];
+const SECS2=[['forms','6. แบบฟอร์มและบันทึกที่ใช้','หนึ่งบรรทัดต่อหนึ่งแบบฟอร์ม'],['controls','7. จุดควบคุมและตัวชี้วัด','เช่น ทุกการซื้อต้องมีใบขอซื้อที่อนุมัติแล้ว'],['refs','8. เอกสารอ้างอิง','SOP หรือระเบียบที่เกี่ยวข้อง']];
+const FIELDS=['title','rev','eff','next','author','reviewer','approver','notes','purpose','scope','defs','roles','forms','controls','refs','upd'];
+const CODE_RE=/^[A-Z]{2,3}-[A-Z]?\d{2,3}$/;
+const LK='sop-blueprint-v2';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const str=(v,n)=>(typeof v==='string'?v:(v==null?'':String(v))).slice(0,n||20000);
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const dOf=c=>c.slice(0,c.indexOf('-'));
+const pad=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>isoD(new Date());
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const addM=(d,m)=>{const x=new Date(d.getTime());x.setMonth(x.getMonth()+m);return x};
+const fmtD=s=>{const d=typeof s==='string'?parseD(s):s;return d?d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):''};
+const fmtM=d=>d.toLocaleDateString('th-TH',{month:'short',year:'2-digit'});
+const dn=d=>typeof d.n==='string'?d.n:d.n[SET.t];
+
+let SET={t:'t',d:['SAL','PUR','FIN','HR','OPS'],start:'',company:''};
+let DOCS={};
+const V={v:'dept',f:0,q:''};
+let mode='pending',db=null,sampleFn=null,dict=null,dl=null,readOnly=false,syncState='pending';
+
+function normSet(o){
+ const s={t:'t',d:['SAL','PUR','FIN','HR','OPS'],start:'',company:''};
+ if(!o||typeof o!=='object')return s;
+ if(typeof o.t==='string'&&TYPES[o.t])s.t=o.t;
+ if(Array.isArray(o.d))s.d=DEPTS.filter(d=>!d.fixed&&o.d.includes(d.id)).map(d=>d.id);
+ if(parseD(o.start))s.start=o.start;
+ s.company=str(o.company,120);
+ return s;
+}
+function normDoc(o,code){
+ o=o&&typeof o==='object'?o:{};
+ const out={};
+ FIELDS.forEach(k=>out[k]=str(o[k],k==='notes'?40000:6000));
+ out.stage=Number.isInteger(o.stage)&&o.stage>=0&&o.stage<=4?o.stage:0;
+ out.example=!!o.example;
+ out.steps=Array.isArray(o.steps)?o.steps.slice(0,60).map(s=>({who:str(s&&s.who,200),what:str(s&&s.what,1200),doc:str(s&&s.doc,300),dec:!!(s&&s.dec),no:str(s&&s.no,3).replace(/\D/g,'')})):[];
+ out.hist=Array.isArray(o.hist)?o.hist.slice(0,60).map(h=>({rev:str(h&&h.rev,20),date:parseD(h&&h.date)?h.date:'',what:str(h&&h.what,500)})):[];
+ out.custom=null;
+ if(o.custom&&typeof o.custom==='object'&&/-X\d+$/.test(code)){const k=o.custom;out.custom={n:str(k.n,200)||'SOP ใหม่',e:str(k.e,200),dept:dOf(code),p:[1,2,3].includes(+k.p)?+k.p:2,purpose:str(k.purpose,1000),owner:str(k.owner,200),stake:str(k.stake,500)}}
+ if(!parseD(out.eff))out.eff='';
+ if(!parseD(out.next))out.next='';
+ return out;
+}
+try{const x=JSON.parse(localStorage.getItem(LK+'-view')||'null');if(x){if(['dept','phase','kit'].includes(x.v))V.v=x.v;if([0,1,2,3].includes(x.f))V.f=x.f}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(LK+'-data')||'null');if(x&&typeof x==='object'){SET=normSet(x.set);if(x.docs&&typeof x.docs==='object')Object.keys(x.docs).forEach(c=>{if(CODE_RE.test(c))DOCS[c]=normDoc(x.docs[c],c)})}}catch(e){}
+const saveView=()=>{try{localStorage.setItem(LK+'-view',JSON.stringify({v:V.v,f:V.f}))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LK+'-data',JSON.stringify({set:SET,docs:DOCS}))}catch(e){toast('บันทึกในเบราว์เซอร์ไม่สำเร็จ')}};
+
+const pri=r=>{const p=r[6];return +(p.length===1?p:p['tsm'.indexOf(SET.t)])};
+function base(code){
+ const r=R.find(x=>x[0]===code);const doc=DOCS[code];
+ if(r)return {code,name:(doc&&doc.title.trim())||r[1],en:r[2],purpose:r[3],owner:r[4],stake:r[5].split('|'),p:pri(r),law:!!r[7],custom:false,d:DEPTS.find(d=>d.id===dOf(code)),ri:R.indexOf(r)};
+ if(doc&&doc.custom){const c=doc.custom;return {code,name:doc.title.trim()||c.n,en:c.e,purpose:c.purpose,owner:c.owner,stake:c.stake.split(/[,|\n]/).map(s=>s.trim()).filter(Boolean),p:c.p,law:false,custom:true,d:DEPTS.find(d=>d.id===c.dept),ri:1000+(+code.split('-X')[1]||0)}}
+ return null;
+}
+const stageOf=c=>DOCS[c]?DOCS[c].stage:0;
+function all(){
+ const on=new Set(['FND',...SET.d]);const out=[];
+ DEPTS.forEach(d=>{
+  if(!on.has(d.id))return;
+  const g=[];
+  R.forEach(r=>{if(dOf(r[0])===d.id){const b=base(r[0]);if(b.p)g.push(b)}});
+  Object.keys(DOCS).forEach(c=>{const x=DOCS[c];if(x&&x.custom&&x.custom.dept===d.id){const b=base(c);if(b&&b.d)g.push(b)}});
+  g.sort((a,b)=>a.p-b.p||a.ri-b.ri);
+  g.forEach((x,i)=>{x.n=i+1;x.st=stageOf(x.code);out.push(x)});
+ });
+ return out;
+}
+function match(x){
+ if(V.f&&x.p!==V.f)return false;
+ const q=V.q.trim().toLowerCase();
+ return !q||[x.code,x.name,x.en,x.purpose,x.owner,x.stake.join(' '),dn(x.d)].join(' ').toLowerCase().includes(q);
+}
+function newDoc(code){const b=base(code);return normDoc({purpose:b?b.purpose:'',rev:'00'},code)}
+function ensureDoc(c){
+ if(!DOCS[c])DOCS[c]=(ED.code===c&&ED.doc)||newDoc(c);
+ if(ED.code===c)ED.doc=DOCS[c];
+ return DOCS[c];
+}
+
+/* ---------- saving ---------- */
+const timers={},pend={},busy={};
+const bodyOf=k=>k==='settings/main'?SET:DOCS[k.slice(5)];
+function schedule(k,now){
+ clearTimeout(timers[k]);delete timers[k];setSave('pending');
+ if(now)persist(k);else timers[k]=setTimeout(()=>{delete timers[k];persist(k)},900);
+}
+function persist(k){
+ if(mode!=='db'){saveLocal();setSave('saved');return}
+ pend[k]=true;flush(k);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function flush(k){
+ if(busy[k])return;busy[k]=true;let ok=true;
+ try{
+  while(pend[k]){
+   pend[k]=false;
+   const b=bodyOf(k);const ref=db.doc(k);
+   const op=()=>b?ref.set(clone(b)):ref.delete();
+   try{await op()}
+   catch(e){
+    if(e&&e.code==='unavailable'){await wait(500+Math.random()*800);try{await op()}catch(e2){fail(e2);ok=false;break}}
+    else{fail(e);ok=false;break}
+   }
+  }
+ }finally{busy[k]=false}
+ if(ok&&!Object.keys(timers).length&&!Object.keys(busy).some(x=>busy[x]))setSave('saved');
+}
+function fail(e){
+ const c=e&&e.code;setSave('error');
+ if(c==='invalid_argument'||c==='revoked'||c==='not_granted'){setReadOnly(true);toast('บัญชีนี้แก้ไขข้อมูลไม่ได้ การเปลี่ยนแปลงล่าสุดจะไม่ถูกบันทึก')}
+ else if(c==='quota_exceeded')toast('พื้นที่เก็บข้อมูลเต็ม ลบ SOP ที่เพิ่มเองแต่ไม่ใช้แล้วก่อน');
+ else toast('บันทึกไม่สำเร็จ ลองแก้ไขอีกครั้งเพื่อบันทึกใหม่');
+}
+let saveState='saved';
+function setSave(s){
+ saveState=s;const el=$('#edSave');if(!el)return;
+ el.textContent=s==='pending'?'กำลังบันทึก…':s==='error'?'บันทึกไม่สำเร็จ':(mode==='db'?'บันทึกแล้ว · ทีมเห็นทันที':'บันทึกในเบราว์เซอร์นี้');
+}
+function setReadOnly(v){readOnly=v;renderAll();if(ED.code)renderEd()}
+function setSync(s){syncState=s;renderSync()}
+function renderSync(){
+ const el=$('#sync');const T={pending:['กำลังเชื่อมต่อ','ข้อมูลทีม…'],loading:['กำลังโหลด','ข้อมูลของทีม…'],live:['บันทึกอัตโนมัติ','และแชร์กับทุกคนที่เปิดหน้านี้'],timeout:['ยังเชื่อมต่อไม่ได้','ข้อมูลที่เห็นอาจยังไม่เป็นปัจจุบัน'],error:['การเชื่อมต่อหลุด','รีโหลดหน้าเพื่อเชื่อมต่อใหม่'],local:['บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น','เปิดผ่าน claude.ai เพื่อทำงานร่วมกับทีม']}[syncState]||['',''];
+ el.className='sync'+(['timeout','error'].includes(syncState)||readOnly?' warn':'');
+ el.innerHTML=`<b>${esc(T[0])}</b> ${esc(T[1])}`+(readOnly?' · <b>คุณดูได้อย่างเดียว</b>':'');
+}
+let toastT;
+function toast(msg){
+ if($('#ed').open){const m=$('#edMsg');m.textContent=msg;m.className='hint bad';return}
+ if($('#add').open){$('#addMsg').textContent=msg;return}
+ const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400);
+}
+
+/* ---------- main rendering ---------- */
+function renderTypes(){document.querySelectorAll('#types input').forEach(i=>{i.checked=i.value===SET.t;i.disabled=readOnly;i.closest('.type').classList.toggle('on',i.checked)})}
+function renderChips(){
+ const dis=readOnly?' disabled':'';
+ $('#chips').innerHTML=DEPTS.map(d=>{
+  if(d.fixed)return `<span class="chip lock">${esc(d.n)}: แสดงเสมอ</span>`;
+  const rec=d.rec&&d.rec.includes(SET.t);
+  return `<label class="chip"><input type="checkbox" value="${d.id}" id="dp-${d.id}"${SET.d.includes(d.id)?' checked':''}${dis}>${esc(d.c||d.n)}${rec?'<em>แนะนำ</em>':''}</label>`;
+ }).join('');
+}
+function renderSettings(){
+ const c=$('#company'),s=$('#start');
+ if(document.activeElement!==c)c.value=SET.company;
+ if(document.activeElement!==s)s.value=SET.start;
+ c.disabled=s.disabled=readOnly;$('#addBtn').disabled=readOnly;
+}
+function renderFigs(list){
+ const n=list.length,iss=list.filter(x=>x.st===4).length,wip=list.filter(x=>x.st>0&&x.st<4).length;
+ const p1=list.filter(x=>x.p===1),p1i=p1.filter(x=>x.st===4).length;
+ const cust=list.filter(x=>x.custom).length;
+ $('#fTotal').textContent=n;
+ $('#fTotalS').textContent='SOP ในทะเบียน'+(cust?` รวมที่เพิ่มเอง ${cust} ฉบับ`:'');
+ $('#fP1').textContent=`${p1i}/${p1.length}`;
+ const st=parseD(SET.start);
+ if(st){const dl3=new Date(addM(st,3).getTime()-864e5);const days=Math.ceil((dl3-new Date())/864e5);$('#fP1S').textContent=`ระยะที่ 1 ประกาศใช้แล้ว · ครบภายใน ${fmtD(dl3)} `+(p1i===p1.length&&p1.length?'(ครบแล้ว)':days>=0?`(อีก ${days} วัน)`:`(เลยกำหนด ${-days} วัน)`)}
+ else $('#fP1S').textContent='ระยะที่ 1 ประกาศใช้แล้ว ใส่วันเริ่มโครงการเพื่อคำนวณกำหนด';
+ const pct=n?Math.round(iss/n*100):0;
+ $('#fPct').textContent=pct+'%';
+ $('#fDone').textContent=`ประกาศใช้แล้ว ${iss} · กำลังทำ ${wip} จาก ${n} ฉบับ`;
+ $('#fBar').style.width=(n?iss/n*100:0)+'%';$('#fBar2').style.width=(n?wip/n*100:0)+'%';
+}
+function renderProcess(list){
+ const c=[0,1,2,3,4].map(s=>list.filter(x=>x.st===s).length);
+ const cells=[
+  ['1','จัดลำดับ SOP',`<i class="sw"></i><strong>${c[0]}</strong> ยังไม่เริ่ม`],
+  ['2','แม่แบบกลาง 8 หัวข้อ','พร้อมใช้ในทุกเอกสาร'],
+  ['3','สัมภาษณ์เก็บข้อมูล',`<i class="sw g1"></i><strong>${c[1]}</strong> ฉบับ`],
+  ['4','Claude ร่างเอกสาร',`<i class="sw g2"></i><strong>${c[2]}</strong> ฉบับ`],
+  ['5','ตรวจทานและทดลองใช้',`<i class="sw g3"></i><strong>${c[3]}</strong> ฉบับ`],
+  ['6','อนุมัติและประกาศใช้',`<i class="sw g4"></i><strong>${c[4]}</strong> ฉบับ`]];
+ $('#proc').innerHTML=cells.map(x=>`<div class="pc"><span class="pn">ขั้นที่ ${x[0]}</span><b>${x[1]}</b><span class="pv">${x[2]}</span></div>`).join('');
+}
+function renderPlan(list){
+ const cnt=p=>list.filter(x=>x.p===p).length;const st=parseD(SET.start);
+ let h='<div class="corner"></div>'+[1,2,3].map(p=>`<div class="ph"><b class="p${p}">${PH[p].n} · ${cnt(p)} ฉบับ</b><span>${st?`${fmtM(addM(st,PH[p].a))} – ${fmtM(addM(st,PH[p].b-1))}`:PH[p].m}</span><em>${PH[p].d}</em></div>`).join('');
+ DEPTS.forEach(d=>{
+  const g=list.filter(x=>x.d===d);if(!g.length)return;
+  h+=`<div class="rl">${esc(dn(d))}<small>${g.length} ฉบับ</small></div>`;
+  h+=[1,2,3].map(p=>`<div class="cell c${p}">${g.filter(x=>x.p===p).map(x=>{const t=esc(`${x.code} ${x.name} · ${STG[x.st]}`);return `<button type="button" class="blk p${p} g${x.st}" data-c="${esc(x.code)}" title="${t}" aria-label="${t}"></button>`}).join('')}</div>`).join('');
+ });
+ $('#mx').innerHTML=h;
+}
+function renderTools(){
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===V.v));
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.filter===V.f));
+}
+function row(x,showDept){
+ const dis=readOnly?' disabled':'';
+ return `<tr id="r-${esc(x.code)}"><td class="no"><b>${x.k}</b><small>${esc(x.code)}</small></td>`+
+ (showDept?`<td class="dp" data-l="แผนก">${esc(dn(x.d))}</td>`:'')+
+ `<td class="nm"><button type="button" class="open" data-open="${esc(x.code)}">${esc(x.name)}</button>${x.en?`<small>${esc(x.en)}</small>`:''}${x.law?'<span class="tag law">ข้อกฎหมายเกี่ยวข้อง</span>':''}${x.custom?'<span class="tag">เพิ่มเอง</span>':''}</td>`+
+ `<td class="pp" data-l="วัตถุประสงค์">${esc(x.purpose)}</td>`+
+ `<td class="ow" data-l="ผู้รับผิดชอบหลัก (Owner)"><b>${esc(x.owner)}</b></td>`+
+ `<td class="sh" data-l="ผู้เกี่ยวข้อง (Stakeholders)"><div class="tags">${x.stake.map(v=>`<span>${esc(v)}</span>`).join('')}</div></td>`+
+ `<td class="pr"><span class="pb p${x.p}">ระยะ ${x.p}</span></td>`+
+ `<td class="sc"><select class="stg g${x.st}" data-stage="${esc(x.code)}" aria-label="ขั้นตอนของ ${esc(x.code)}"${dis}>${STG.map((s,i)=>`<option value="${i}"${i===x.st?' selected':''}>${s}</option>`).join('')}</select></td></tr>`;
+}
+function sec(title,sub,rows,showDept){
+ return `<section class="sec"><div class="sec-h"><h2>${esc(title)}</h2><small>${esc(sub)}</small></div><div class="tbl"><table class="stack"><thead><tr><th class="w-no">ลำดับ</th>${showDept?'<th class="w-dp">แผนก</th>':''}<th class="w-nm">ชื่อเอกสาร SOP</th><th>วัตถุประสงค์</th><th class="w-ow">ผู้รับผิดชอบหลัก (Owner)</th><th class="w-sh">ผู้เกี่ยวข้อง (Stakeholders)</th><th class="w-pr">ระยะ</th><th class="w-st">ขั้นตอน</th></tr></thead><tbody>${rows.map(x=>row(x,showDept)).join('')}</tbody></table></div></section>`;
+}
+function visible(list){
+ const vis=list.filter(match);
+ if(V.v==='phase')return [1,2,3].map(p=>({p,g:vis.filter(x=>x.p===p).map((x,i)=>Object.assign({},x,{k:i+1}))})).filter(o=>o.g.length);
+ return DEPTS.map(d=>({d,g:vis.filter(x=>x.d===d).map(x=>Object.assign({},x,{k:x.n}))})).filter(o=>o.g.length);
+}
+function renderReg(list){
+ const a=document.activeElement;let sel=null;
+ if(a&&a.dataset&&!$('#ed').open){if(a.dataset.stage)sel=`[data-stage="${a.dataset.stage}"]`;else if(a.dataset.open)sel=`[data-open="${a.dataset.open}"]`}
+ if(V.v==='kit')renderKit(list);
+ else{
+  const groups=visible(list);const n=groups.reduce((s,o)=>s+o.g.length,0);
+  $('#count').textContent=`แสดง ${n} จาก ${list.length} ฉบับ · `+(V.v==='dept'?'เรียงตามลำดับที่ควรจัดทำในแต่ละแผนก กดชื่อ SOP เพื่อเปิดเอกสาร':'เรียงตามแผนกภายในแต่ละระยะ');
+  $('#reg').innerHTML=n?groups.map(o=>{
+   if(o.d){const t=list.filter(x=>x.d===o.d);return sec(dn(o.d),`${o.d.e} · ${t.length} ฉบับ · ประกาศใช้แล้ว ${t.filter(x=>x.st===4).length}`+(o.d.fixed?' · ทำก่อนเริ่มเขียน SOP ของทุกแผนก':''),o.g,false)}
+   return sec(`${PH[o.p].n} · ${PH[o.p].m}`,PH[o.p].d,o.g,true);
+  }).join(''):'<p class="empty">ไม่พบ SOP ที่ตรงกับตัวกรอง ลองล้างคำค้นหรือเลือก “ทุกระยะ”</p>';
+ }
+ if(sel){const el=document.querySelector(sel);if(el)el.focus({preventScroll:true})}
+}
+function renderKit(list){
+ const vis=list.filter(match);
+ const tot=list.filter(x=>x.st===4).length;
+ $('#count').textContent=`ชุดสอนงานพนักงานใหม่: SOP ที่ประกาศใช้แล้ว ${tot} ฉบับ เรียงตามลำดับที่ควรเรียนในแต่ละแผนก`;
+ $('#reg').innerHTML=DEPTS.map(d=>{
+  const t=vis.filter(x=>x.d===d);if(!t.length)return '';
+  const iss=t.filter(x=>x.st===4);
+  return `<section class="sec"><div class="sec-h"><h2>${esc(dn(d))}</h2><small>ประกาศใช้แล้ว ${iss.length} จาก ${t.length} ฉบับ</small></div><ol class="kit">${iss.length?iss.map((x,i)=>{const doc=DOCS[x.code];return `<li><span class="k">${i+1}</span><button type="button" class="open" data-open="${esc(x.code)}">${esc(x.name)}</button><small>${esc(x.code)} · ฉบับที่ ${esc(doc.rev||'00')}${doc.eff?' · มีผล '+esc(fmtD(doc.eff)):''}</small><p>${esc(doc.purpose||x.purpose)}</p></li>`}).join(''):'<li class="none" style="display:block">ยังไม่มี SOP ที่ประกาศใช้ในแผนกนี้ เมื่อประกาศใช้แล้วจะแสดงที่นี่</li>'}</ol></section>`;
+ }).join('')||'<p class="empty">ไม่พบ SOP ที่ตรงกับตัวกรอง</p>';
+}
+let mainT;
+function renderMain(){const list=all();renderFigs(list);renderProcess(list);renderPlan(list);renderReg(list)}
+function renderMainSoon(){clearTimeout(mainT);mainT=setTimeout(renderMain,300)}
+function renderAll(){renderTypes();renderChips();renderSettings();renderTools();renderSync();renderMain()}
+
+/* ---------- stage ---------- */
+function setStage(code,v){
+ const doc=ensureDoc(code);
+ if(v===4&&!doc.approver.trim())return false;
+ doc.stage=v;
+ if(v===4){
+  if(!doc.eff)doc.eff=today();
+  if(!doc.next)doc.next=isoD(addM(parseD(doc.eff)||new Date(),12));
+  if(!doc.hist.length)doc.hist.push({rev:doc.rev||'00',date:doc.eff,what:'ประกาศใช้ครั้งแรก'});
+ }
+ doc.example=false;doc.upd=new Date().toISOString();
+ schedule('sops/'+code,true);
+ return true;
+}
+
+/* ---------- flowchart ---------- */
+const MC=document.createElement('canvas').getContext('2d');
+const FF='"Schibsted Grotesk","IBM Plex Sans Thai",system-ui,sans-serif';
+const HAS_SEG=typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function';
+const WS=HAS_SEG?new Intl.Segmenter('th',{granularity:'word'}):null;
+const GS=HAS_SEG?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+function wrap(text,maxW,font,maxLines){
+ MC.font=font;const m=s=>MC.measureText(s).width;const out=[];
+ String(text).split('\n').forEach(par=>{
+  if(!par.trim())return;
+  const toks=WS?Array.from(WS.segment(par),x=>x.segment):par.split(/(\s+)/);
+  let cur='';
+  toks.forEach(t=>{
+   if(m(cur+t)<=maxW){cur+=t;return}
+   if(cur.trim())out.push(cur.trim());
+   cur='';const tt=t.replace(/^\s+/,'');
+   if(m(tt)<=maxW){cur=tt;return}
+   (GS?Array.from(GS.segment(tt),x=>x.segment):Array.from(tt)).forEach(g=>{if(cur&&m(cur+g)>maxW){out.push(cur);cur=g}else cur+=g});
+  });
+  if(cur.trim())out.push(cur.trim());
+ });
+ if(!out.length)out.push('');
+ if(maxLines&&out.length>maxLines){const o=out.slice(0,maxLines);o[maxLines-1]=o[maxLines-1].slice(0,-1)+'…';return o}
+ return out;
+}
+function flowSVG(steps,o){
+ const c=o.c;
+ const S=steps.map((s,i)=>({who:s.who.trim()||'ไม่ระบุผู้รับผิดชอบ',what:s.what.trim()||'(ยังไม่ระบุขั้นตอน)',doc:s.doc.trim(),dec:s.dec,no:s.no,i}));
+ if(!S.length)return null;
+ const lanes=[];S.forEach(s=>{if(!lanes.includes(s.who))lanes.push(s.who)});
+ const LW=o.laneW||Math.max(160,Math.min(260,Math.floor((o.avail||600)/lanes.length)));
+ const W=lanes.length*LW,BW=LW-28;
+ const fB='600 14px '+FF,fT='14px '+FF,fS='12px '+FF;
+ const heads=lanes.map(l=>wrap(l,LW-20,fB,2));
+ const headH=Math.max(...heads.map(h=>h.length))*18+20;
+ const cx=w=>lanes.indexOf(w)*LW+LW/2;
+ let y=headH+18;
+ const start={cx:cx(S[0].who),y,h:28};y+=28+30;
+ const nodes=S.map(s=>{
+  const x0=cx(s.who);let n;
+  if(s.dec){const L=wrap(s.what,BW*0.6,fT,4);const h=Math.max(72,L.length*18+46);n={s,dec:1,x:x0-BW/2,y,w:BW,h,cx:x0,cy:y+h/2,L}}
+  else{const L=wrap(s.what,BW-42,fT,12);const D=s.doc?wrap('เอกสาร: '+s.doc,BW-22,fS,2):[];const h=Math.max(46,16+L.length*19+(D.length?D.length*16+10:0)+8);n={s,x:x0-BW/2,y,w:BW,h,cx:x0,cy:y+h/2,L,D}}
+  y+=n.h+34;return n;
+ });
+ const last=nodes[nodes.length-1];
+ const end={cx:last.cx,y,h:28};y+=28+22;
+ const H=y;
+ let g=`<defs><marker id="ah${o.id||''}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c.mute}"/></marker><marker id="ab${o.id||''}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c.brick}"/></marker></defs>`;
+ lanes.forEach((l,i)=>{
+  g+=`<rect x="${i*LW}" y="0" width="${LW}" height="${H}" fill="${i%2?c.soft:c.panel}"/>`;
+  if(i)g+=`<line x1="${i*LW}" y1="0" x2="${i*LW}" y2="${H}" stroke="${c.rule}"/>`;
+  heads[i].forEach((t,j)=>{g+=`<text x="${i*LW+LW/2}" y="${20+j*18}" text-anchor="middle" font-size="14" font-weight="600" fill="${c.ink}">${esc(t)}</text>`});
+ });
+ g+=`<line x1="0" y1="${headH}" x2="${W}" y2="${headH}" stroke="${c.ink}" stroke-width="1.5"/>`;
+ const seq=[start,...nodes,end];
+ for(let k=0;k<seq.length-1;k++){
+  const a=seq[k],b=seq[k+1];const ay=a.y+a.h,by=b.y;
+  const p=Math.abs(a.cx-b.cx)<1?`M${a.cx} ${ay} V${by-1}`:`M${a.cx} ${ay} V${ay+16} H${b.cx} V${by-1}`;
+  g+=`<path d="${p}" fill="none" stroke="${c.mute}" stroke-width="1.5" marker-end="url(#ah${o.id||''})"/>`;
+  if(a.dec)g+=`<text x="${a.cx+8}" y="${ay+13}" font-size="12" font-weight="600" fill="${c.ink}" paint-order="stroke" stroke="${c.panel}" stroke-width="3">ใช่</text>`;
+ }
+ nodes.forEach(n=>{
+  if(!n.dec||!n.s.no)return;const t=nodes[+n.s.no-1];if(!t||t===n)return;
+  const sx=n.x+n.w,cr=n.x+n.w+9,ex=t.cx>=cr?t.x:t.x+t.w;
+  g+=`<path d="M${sx} ${n.cy} H${cr} V${t.cy} H${ex+(t.cx>=cr?-1:1)}" fill="none" stroke="${c.brick}" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ab${o.id||''})"/>`;
+  g+=`<text x="${sx+3}" y="${n.cy-6}" font-size="12" font-weight="600" fill="${c.brick}" paint-order="stroke" stroke="${c.panel}" stroke-width="3">ไม่</text>`;
+ });
+ [[start,'เริ่ม'],[end,'สิ้นสุด']].forEach(([p,t])=>{g+=`<rect x="${p.cx-38}" y="${p.y}" width="76" height="28" rx="14" fill="${c.ink}"/><text x="${p.cx}" y="${p.y+19}" text-anchor="middle" font-size="13" font-weight="600" fill="${c.onink}">${t}</text>`});
+ nodes.forEach(n=>{
+  const num=n.s.i+1;
+  if(n.dec){
+   g+=`<polygon points="${n.cx},${n.y} ${n.x+n.w},${n.cy} ${n.cx},${n.y+n.h} ${n.x},${n.cy}" fill="${c.panel}" stroke="${c.brick}" stroke-width="1.6"/>`;
+   const y0=n.cy-(n.L.length-1)*9+5;
+   n.L.forEach((t,j)=>{g+=`<text x="${n.cx}" y="${y0+j*18}" text-anchor="middle" font-size="14" fill="${c.ink}">${esc(t)}</text>`});
+   g+=`<circle cx="${n.x+11}" cy="${n.y+11}" r="10" fill="${c.brick}"/><text x="${n.x+11}" y="${n.y+15}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.onink}">${num}</text>`;
+  }else{
+   g+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3" fill="${c.panel}" stroke="${c.ink}" stroke-width="1.4"/>`;
+   g+=`<circle cx="${n.x+17}" cy="${n.y+18}" r="10" fill="${c.ink}"/><text x="${n.x+17}" y="${n.y+22}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.onink}">${num}</text>`;
+   n.L.forEach((t,j)=>{g+=`<text x="${n.x+34}" y="${n.y+23+j*19}" font-size="14" fill="${c.ink}">${esc(t)}</text>`});
+   if(n.D.length){const yy=n.y+16+n.L.length*19+4;g+=`<line x1="${n.x+10}" y1="${yy}" x2="${n.x+n.w-10}" y2="${yy}" stroke="${c.rule}"/>`;n.D.forEach((t,j)=>{g+=`<text x="${n.x+12}" y="${yy+16+j*16}" font-size="12" fill="${c.mute}">${esc(t)}</text>`})}
+  }
+ });
+ return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family='${FF}' role="img" aria-label="Flowchart ขั้นตอนการปฏิบัติงาน">${g}</svg>`,W,H};
+}
+const CV={ink:'var(--ink)',mute:'var(--mute)',rule:'var(--rule)',brick:'var(--brick)',panel:'var(--panel)',soft:'var(--soft)',onink:'var(--bg)'};
+const CX={ink:'#151311',mute:'#5d5850',rule:'#cfcac2',brick:'#c8371e',panel:'#ffffff',soft:'#f3f1ec',onink:'#ffffff'};
+
+/* ---------- editor ---------- */
+const dlg=$('#ed');
+const ED={code:null,doc:null,b:null,ctl:null,rctl:null,draft:null,review:null,listening:false,armDel:false};
+function openEd(code){
+ if(!CODE_RE.test(code))return;
+ const b=base(code);if(!b||!b.d)return;
+ ED.code=code;ED.b=b;ED.doc=DOCS[code]||newDoc(code);ED.draft=null;ED.review=null;ED.armDel=false;
+ $('#edCopyBox').hidden=true;
+ renderEd();
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+ $('#edBody').scrollTop=0;dlg.scrollTop=0;
+}
+function edHead(){
+ const b=ED.b,d=ED.doc;
+ $('#edMeta').textContent=`${ED.code} · ${dn(b.d)} · ${PH[b.p]?PH[b.p].n:''}`;
+ $('#edT').textContent=d.title.trim()||b.name;
+ const ok=CHECKS.filter(c=>c[1](d)).length;
+ $('#edReady').textContent=`ความครบถ้วน ${ok}/${CHECKS.length}`;
+ $('#edDl').hidden=!dl;
+ setSave(saveState);
+ $('#edStage').innerHTML=STG.map((s,i)=>`<button type="button" data-act="stage" data-v="${i}" class="${i===d.stage?'cur':i<d.stage?'done':''}" aria-pressed="${i===d.stage}"${readOnly?' disabled':''}>${STG_N[i]||'สถานะ'}<b>${s}</b></button>`).join('');
+}
+function fld(k,label,o){
+ o=o||{};const v=ED.doc[k];const dis=readOnly?' disabled':'';
+ const inner=o.area?`<textarea data-k="${k}" rows="${o.rows||4}" placeholder="${esc(o.ph||'')}"${dis}>${esc(v)}</textarea>`:`<input data-k="${k}"${o.type?` type="${o.type}"`:''} value="${esc(v)}" placeholder="${esc(o.ph||'')}"${o.id?` id="${o.id}"`:''}${dis}>`;
+ return `<label class="fl${o.wide?' wide':''}"><span>${label}</span>${o.em?`<em>${esc(o.em)}</em>`:''}${inner}</label>`;
+}
+function roleList(){
+ const b=ED.b,d=ED.doc;const s=new Set();
+ [b.owner,...b.stake].forEach(x=>x&&s.add(x.trim()));
+ d.roles.split('\n').forEach(l=>{const t=l.split(':')[0].trim();if(t&&t.length<80)s.add(t)});
+ d.steps.forEach(x=>x.who.trim()&&s.add(x.who.trim()));
+ return [...s];
+}
+function renderEd(){
+ const d=ED.doc,b=ED.b,dis=readOnly?' disabled':'';
+ const cust=d.custom;
+ let h='';
+ if(d.example)h+='<p class="ex">ตัวอย่างร่างที่เตรียมไว้ให้เห็นรูปแบบ แก้ไขทับได้เลย ป้ายนี้จะหายเมื่อเริ่มแก้ไข</p>';
+ h+=`<section class="es"><div class="esh"><h3>ข้อมูลควบคุมเอกสาร</h3><p>ผู้จัดทำเขียนร่าง ผู้ตรวจสอบดูความถูกต้อง ผู้อนุมัติลงนามประกาศใช้</p></div><div class="fg4">`+
+  `<label class="fl wide"><span>ชื่อเอกสาร SOP</span><input data-k="title" id="ed-title" value="${esc(d.title.trim()||b.name)}"${dis}></label>`+
+  fld('rev','ฉบับที่ (Rev.)',{ph:'00'})+fld('eff','วันที่มีผลบังคับใช้',{type:'date'})+fld('next','วันทบทวนครั้งถัดไป',{type:'date'})+
+  fld('author','ผู้จัดทำ',{ph:'ชื่อ และตำแหน่ง'})+fld('reviewer','ผู้ตรวจสอบ',{ph:'ชื่อ และตำแหน่ง'})+fld('approver','ผู้อนุมัติ',{ph:'ชื่อ และตำแหน่ง'})+'</div>';
+ if(cust){
+  h+=`<div class="fg4" style="margin-top:12px"><label class="fl"><span>ชื่อภาษาอังกฤษ</span><input data-c="e" value="${esc(cust.e)}"${dis}></label><label class="fl"><span>ระยะ</span><select data-c="p"${dis}>${[1,2,3].map(p=>`<option value="${p}"${p===cust.p?' selected':''}>${PH[p].n}</option>`).join('')}</select></label><label class="fl"><span>ผู้รับผิดชอบหลัก (Owner)</span><input data-c="owner" value="${esc(cust.owner)}"${dis}></label><label class="fl wide"><span>ผู้เกี่ยวข้อง (คั่นด้วยจุลภาค)</span><input data-c="stake" value="${esc(cust.stake)}"${dis}></label><label class="fl wide"><span>วัตถุประสงค์ที่แสดงในทะเบียน</span><input data-c="purpose" value="${esc(cust.purpose)}"${dis}></label></div><div class="row"><button type="button" class="btn ghost" data-act="del-sop"${dis}>${ED.armDel?'กดอีกครั้งเพื่อยืนยันการลบ':'ลบ SOP นี้ออกจากทะเบียน'}</button></div>`;
+ }
+ h+='</section>';
+ h+=`<section class="es"><div class="esh"><h3>ขั้นที่ 3 · บันทึกสัมภาษณ์จากหน้างาน</h3><p>จดหรือพูดตามที่ Owner และพนักงานเล่า ไม่ต้องเรียบเรียง Claude จะจัดให้เป็นเอกสาร</p></div>`+
+  `<details class="qs"><summary>คำถามแนะนำสำหรับสัมภาษณ์ (${QUESTIONS.length} ข้อ)</summary><ol>${QUESTIONS.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><button type="button" class="btn" data-act="q-insert"${dis}>ใส่คำถามลงในบันทึก</button></details>`+
+  `<textarea data-k="notes" rows="7" aria-label="บันทึกสัมภาษณ์" placeholder="เช่น แผนกที่ต้องการของกรอกใบขอซื้อ ส่งหัวหน้าเซ็น แล้วส่งมาที่จัดซื้อ ถ้ายอดเกินวงเงินต้องขอใบเสนอราคา 3 ราย…" style="width:100%"${dis}>${esc(d.notes)}</textarea>`+
+  `<div class="row" id="micRow"${dict&&!readOnly?'':' hidden'}><button type="button" class="btn" data-act="mic" id="micBtn">${ED.listening?'หยุดบันทึกเสียง':'พูดแทนการพิมพ์'}</button><span class="live" id="micLive"></span></div>`+
+  `<div class="row"><button type="button" class="btn brick" data-act="ai-draft" id="aiBtn"${sampleFn&&!readOnly?'':' hidden'}>ให้ Claude ร่าง SOP จากบันทึกนี้</button><button type="button" class="btn" data-act="ai-stop" id="aiStop" hidden>หยุด</button><span class="hint" id="aiMsg" role="status"></span></div>`+
+  `<div id="aiBox"></div>`+
+  `<details class="alt"${sampleFn?'':' open'}><summary>ใช้ผ่านหน้าแชต Claude แทน</summary><p>คัดลอกคำสั่งไปวางในแชต Claude แล้วนำคำตอบที่ได้มาวางด้านล่าง</p><button type="button" class="btn" data-act="copy-prompt">คัดลอกคำสั่ง</button><textarea id="jsonIn" rows="4" placeholder="วางคำตอบจาก Claude ที่นี่"${dis}></textarea><div class="row"><button type="button" class="btn" data-act="import-json"${dis}>นำเข้าร่าง</button></div></details></section>`;
+ h+=`<section class="es"><div class="esh"><h3>เนื้อหา SOP ตามแม่แบบ</h3><p>หัวข้อ 1–4 ของแม่แบบกลาง ใช้รูปแบบเดียวกันทุกแผนก</p></div><div class="fgrid">${SECS.map(s=>fld(s[0],s[1],{area:1,ph:s[2]})).join('')}</div></section>`;
+ h+=`<section class="es"><div class="esh"><h3>5. ขั้นตอนการปฏิบัติงานและ Flowchart</h3><p>หนึ่งขั้นตอนคือหนึ่งการกระทำ ใช้ชื่อตำแหน่งเดิมทุกครั้งที่คนเดิมทำ Flowchart จะแยกช่องตามผู้รับผิดชอบให้อัตโนมัติ</p></div><div class="split"><div><div id="stp"></div><button type="button" class="btn" data-act="add-step"${dis}>+ เพิ่มขั้นตอน</button></div><div class="flowbox"><div id="flow"></div></div></div><datalist id="roles"></datalist></section>`;
+ h+=`<section class="es"><div class="esh"><h3>เนื้อหา SOP ตามแม่แบบ (ต่อ)</h3></div><div class="fgrid">${SECS2.map(s=>fld(s[0],s[1],{area:1,ph:s[2]})).join('')}</div></section>`;
+ h+=`<section class="es"><div class="esh"><h3>ประวัติการแก้ไข</h3><p>ระบบเพิ่มบรรทัดแรกให้อัตโนมัติเมื่อประกาศใช้</p></div><div id="hist"></div><button type="button" class="btn" data-act="add-hist"${dis}>+ เพิ่มบรรทัด</button></section>`;
+ h+=`<section class="es"><div class="esh"><h3>ขั้นที่ 5 · ตรวจความครบถ้วนก่อนทดลองใช้</h3></div><div class="split2"><ul class="checks" id="checks"></ul><div><button type="button" class="btn" data-act="ai-review" id="revBtn"${sampleFn?'':' hidden'}>ให้ Claude ตรวจและแนะนำ</button><span class="hint" id="revMsg" role="status"></span><ul class="rev" id="revOut"></ul></div></div></section>`;
+ $('#edBody').innerHTML=h;
+ edHead();renderSteps();renderHist();renderChecks();renderDraft();renderReview();
+ const m=$('#edMsg');m.textContent='';m.className='hint';
+}
+function renderSteps(){
+ const S=ED.doc.steps,dis=readOnly?' disabled':'';
+ $('#stp').innerHTML=S.length?S.map((s,i)=>`<div class="stp${s.dec?' isdec':''}" data-i="${i}"><span class="num">${i+1}</span><div class="stpb"><div class="r1"><input data-s="who" list="roles" value="${esc(s.who)}" placeholder="ผู้รับผิดชอบ" aria-label="ผู้รับผิดชอบขั้นที่ ${i+1}"${dis}><label class="dec"><input type="checkbox" data-s="dec"${s.dec?' checked':''}${dis}>จุดอนุมัติ/ตัดสินใจ</label><span class="mv"><button type="button" data-act="up" aria-label="เลื่อนขั้นที่ ${i+1} ขึ้น"${i===0||readOnly?' disabled':''}>↑</button><button type="button" data-act="down" aria-label="เลื่อนขั้นที่ ${i+1} ลง"${i===S.length-1||readOnly?' disabled':''}>↓</button><button type="button" data-act="del" aria-label="ลบขั้นที่ ${i+1}"${dis}>ลบ</button></span></div><textarea data-s="what" rows="2" placeholder="ทำอะไร หรือถ้าเป็นจุดตัดสินใจ ให้เขียนเป็นคำถาม" aria-label="รายละเอียดขั้นที่ ${i+1}"${dis}>${esc(s.what)}</textarea><div class="r3"><input data-s="doc" value="${esc(s.doc)}" placeholder="เอกสารหรือแบบฟอร์มที่ใช้ (ถ้ามี)" aria-label="เอกสารขั้นที่ ${i+1}"${dis}><label class="nof"><span>ถ้าไม่ผ่าน ไปขั้นที่</span><input data-s="no" inputmode="numeric" value="${esc(s.no)}"${dis}></label></div></div></div>`).join(''):'<p class="empty">ยังไม่มีขั้นตอน เพิ่มทีละขั้น หรือให้ Claude ร่างจากบันทึกสัมภาษณ์</p>';
+ $('#roles').innerHTML=roleList().map(r=>`<option value="${esc(r)}"></option>`).join('');
+ drawFlow();
+}
+function drawFlow(){
+ if(!ED.code)return;const box=$('#flow');if(!box)return;
+ const r=flowSVG(ED.doc.steps,{avail:box.parentElement.clientWidth-2,c:CV,id:'e'});
+ box.innerHTML=r?r.svg:'<p class="empty">เพิ่มขั้นตอนทางซ้าย ระบบจะวาด Flowchart แยกตามผู้รับผิดชอบให้อัตโนมัติ</p>';
+}
+let flowT;const drawFlowSoon=()=>{clearTimeout(flowT);flowT=setTimeout(drawFlow,180)};
+const ro=new ResizeObserver(()=>drawFlowSoon());ro.observe(dlg);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawFlow()});
+function renderHist(){
+ const H=ED.doc.hist,dis=readOnly?' disabled':'';
+ $('#hist').innerHTML=H.length?H.map((x,i)=>`<div class="hr" data-hi="${i}"><input data-h="rev" value="${esc(x.rev)}" placeholder="ฉบับที่" aria-label="ฉบับที่"${dis}><input data-h="date" type="date" value="${esc(x.date)}" aria-label="วันที่"${dis}><input class="w" data-h="what" value="${esc(x.what)}" placeholder="รายละเอียดการแก้ไข" aria-label="รายละเอียดการแก้ไข"${dis}><button type="button" data-act="del-hist" aria-label="ลบบรรทัด"${dis}>ลบ</button></div>`).join(''):'<p class="empty">ยังไม่มีประวัติการแก้ไข</p>';
+}
+function renderChecks(){
+ const d=ED.doc;
+ $('#checks').innerHTML=CHECKS.map(c=>{const ok=c[1](d);return `<li class="${ok?'ok':''}"><i>${ok?'✓':'○'}</i>${esc(c[0])}</li>`}).join('');
+ const ok=CHECKS.filter(c=>c[1](d)).length;$('#edReady').textContent=`ความครบถ้วน ${ok}/${CHECKS.length}`;
+}
+function renderDraft(){
+ const box=$('#aiBox');if(!box)return;const d=ED.draft;
+ if(!d){box.innerHTML='';return}
+ const roles=new Set(d.steps.map(s=>s.who).filter(Boolean));
+ box.innerHTML=`<div class="draft"><h4>ร่างพร้อมแล้ว: ${d.steps.length} ขั้นตอน · ผู้รับผิดชอบ ${roles.size} บทบาท</h4><p>ตรวจขั้นตอนด้านล่าง แล้วเลือกวิธีนำไปใช้ ข้อความในวงเล็บเหลี่ยมคือข้อมูลที่ต้องเติมเอง</p><ol>${d.steps.map(s=>`<li><b>${esc(s.who)}</b>: ${esc(s.what)}${s.dec?' (จุดตัดสินใจ)':''}</li>`).join('')}</ol><div class="row"><button type="button" class="btn brick" data-act="apply-all">แทนที่เนื้อหาเดิมทั้งหมด</button><button type="button" class="btn" data-act="apply-empty">เติมเฉพาะช่องที่ยังว่าง</button><button type="button" class="btn ghost" data-act="discard">ทิ้งร่างนี้</button></div></div>`;
+}
+function renderReview(){
+ const ul=$('#revOut');if(!ul)return;ul.innerHTML='';
+ (ED.review||[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+}
+function touchEd(){
+ const d=ensureDoc(ED.code);d.example=false;d.upd=new Date().toISOString();
+ const ex=$('#edBody .ex');if(ex)ex.remove();
+ schedule('sops/'+ED.code);renderMainSoon();
+}
+function mutSteps(fn){
+ const S=ED.doc.steps;S.forEach((s,i)=>s._i=i+1);fn(S);
+ const map={};S.forEach((s,i)=>map[s._i]=i+1);
+ S.forEach(s=>{if(s.no)s.no=map[s.no]?String(map[s.no]):'';delete s._i});
+}
+dlg.addEventListener('input',e=>{
+ if(!ED.code||readOnly)return;const t=e.target,d=ED.doc;
+ if(t.dataset.k){d[t.dataset.k]=t.value;if(t.dataset.k==='title'){ED.b=base(ED.code)||ED.b;$('#edT').textContent=t.value.trim()||ED.b.name}renderChecks();touchEd();if(['roles'].includes(t.dataset.k))$('#roles').innerHTML=roleList().map(r=>`<option value="${esc(r)}"></option>`).join('');return}
+ if(t.dataset.s){
+  const i=+t.closest('[data-i]').dataset.i;const s=d.steps[i];if(!s)return;
+  if(t.dataset.s==='dec'){s.dec=t.checked;t.closest('.stp').classList.toggle('isdec',t.checked)}
+  else if(t.dataset.s==='no'){s.no=t.value.replace(/\D/g,'').slice(0,3);if(t.value!==s.no)t.value=s.no}
+  else s[t.dataset.s]=t.value;
+  renderChecks();drawFlowSoon();touchEd();return;
+ }
+ if(t.dataset.h){const i=+t.closest('[data-hi]').dataset.hi;const x=d.hist[i];if(x){x[t.dataset.h]=t.value;touchEd()}return}
+ if(t.dataset.c&&d.custom){const k=t.dataset.c;d.custom[k]=k==='p'?+t.value:t.value;ED.b=base(ED.code)||ED.b;edHead();touchEd()}
+});
+dlg.addEventListener('change',e=>{const t=e.target;if(t.dataset.k==='roles'||t.dataset.s==='who')$('#roles').innerHTML=roleList().map(r=>`<option value="${esc(r)}"></option>`).join('')});
+dlg.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||!ED.code)return;
+ const a=b.dataset.act,d=ED.doc;const si=b.closest('[data-i]'),i=si?+si.dataset.i:-1;
+ if(a==='close'){dlg.close();return}
+ if(a==='copytxt'){copyText(docText(ED.code,d,ED.b),'คัดลอกเอกสารแล้ว',true);return}
+ if(a==='dl'){dlDoc();return}
+ if(a==='copy-prompt'){copyText(draftPrompt(),'คัดลอกคำสั่งแล้ว นำไปวางในแชต Claude',true);return}
+ if(a==='ai-draft'){aiDraft();return}
+ if(a==='ai-stop'){if(ED.ctl)ED.ctl.abort();return}
+ if(a==='ai-review'){aiReview();return}
+ if(a==='mic'){mic();return}
+ if(readOnly)return;
+ if(a==='stage'){
+  const v=+b.dataset.v;const m=$('#edMsg');
+  if(setStage(ED.code,v)){ED.doc=DOCS[ED.code];m.textContent=v===4?'ประกาศใช้แล้ว ระบบใส่วันที่มีผล วันทบทวน และประวัติการแก้ไขให้':'';m.className='hint';edHead();renderHist();['eff','next'].forEach(k=>{const el=dlg.querySelector(`[data-k="${k}"]`);if(el)el.value=ED.doc[k]});const ex=$('#edBody .ex');if(ex)ex.remove();renderMainSoon()}
+  else{m.textContent='ใส่ชื่อในช่อง “ผู้อนุมัติ” ก่อนประกาศใช้';m.className='hint bad';const el=dlg.querySelector('[data-k="approver"]');if(el)el.focus()}
+  return;
+ }
+ if(a==='add-step'){d.steps.push({who:d.steps.length?d.steps[d.steps.length-1].who:'',what:'',doc:'',dec:false,no:''});renderSteps();renderChecks();touchEd();const w=dlg.querySelectorAll('[data-s="what"]');if(w.length)w[w.length-1].focus();return}
+ if(a==='up'&&i>0){mutSteps(S=>{const x=S.splice(i,1)[0];S.splice(i-1,0,x)});renderSteps();touchEd();const n=dlg.querySelector(`[data-i="${i-1}"] [data-act="up"]`);if(n&&!n.disabled)n.focus();return}
+ if(a==='down'&&i>=0&&i<d.steps.length-1){mutSteps(S=>{const x=S.splice(i,1)[0];S.splice(i+1,0,x)});renderSteps();touchEd();const n=dlg.querySelector(`[data-i="${i+1}"] [data-act="down"]`);if(n&&!n.disabled)n.focus();return}
+ if(a==='del'&&i>=0){mutSteps(S=>{S[i]._i=-1;S.splice(i,1)});renderSteps();renderChecks();touchEd();return}
+ if(a==='add-hist'){d.hist.push({rev:d.rev||'',date:today(),what:''});renderHist();touchEd();return}
+ if(a==='del-hist'){const hi=+b.closest('[data-hi]').dataset.hi;d.hist.splice(hi,1);renderHist();touchEd();return}
+ if(a==='q-insert'){const ta=dlg.querySelector('[data-k="notes"]');d.notes=(d.notes.trim()?d.notes.replace(/\s+$/,'')+'\n\n':'')+QUESTIONS.map((q,k)=>`${k+1}. ${q}\n- `).join('\n');ta.value=d.notes;touchEd();ta.focus();return}
+ if(a==='import-json'){const raw=$('#jsonIn').value;let o=null;try{const s=raw.indexOf('{'),e2=raw.lastIndexOf('}');o=JSON.parse(raw.slice(s,e2+1))}catch(err){o=null}const dr=normDraft(o);if(!dr){setAi('อ่านคำตอบไม่ได้ ตรวจว่าคัดลอกมาครบตั้งแต่ { ถึง }');return}ED.draft=dr;renderDraft();setAi('');return}
+ if(a==='apply-all'||a==='apply-empty'){applyDraft(a==='apply-all');return}
+ if(a==='discard'){ED.draft=null;renderDraft();return}
+ if(a==='del-sop'&&d.custom){
+  if(!ED.armDel){ED.armDel=true;b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';setTimeout(()=>{if(ED.armDel){ED.armDel=false;if(b.isConnected)b.textContent='ลบ SOP นี้ออกจากทะเบียน'}},3500);return}
+  const code=ED.code;delete DOCS[code];ED.code=null;schedule('sops/'+code,true);dlg.close();toast('ลบ SOP แล้ว');renderMain();
+ }
+});
+dlg.addEventListener('close',()=>{
+ if(ED.code){const k='sops/'+ED.code;if(timers[k]){clearTimeout(timers[k]);delete timers[k];persist(k)}}
+ if(ED.ctl)ED.ctl.abort();if(ED.rctl)ED.rctl.abort();
+ if(ED.listening&&dict)dict.stop().catch(()=>{});
+ const c=ED.code;ED.code=null;ED.doc=null;renderMain();
+ if(c){const n=document.querySelector(`[data-open="${c}"]`);if(n)n.focus({preventScroll:true})}
+});
+
+/* ---------- Claude ---------- */
+function setAi(t,busy){const m=$('#aiMsg');if(m)m.textContent=t||'';const btn=$('#aiBtn'),st=$('#aiStop');if(btn)btn.disabled=!!busy;if(st)st.hidden=!busy}
+function curContent(d){return {purpose:d.purpose,scope:d.scope,defs:d.defs,roles:d.roles,steps:d.steps.map(s=>({who:s.who,what:s.what,doc:s.doc,dec:s.dec,no:s.no})),forms:d.forms,controls:d.controls,refs:d.refs}}
+function draftPrompt(){
+ const d=ED.doc,b=ED.b;
+ return ['You are an operations and process consultant writing a Standard Operating Procedure (SOP) for a Thai company.',
+ 'Write every value in Thai. Keep common English business terms (PO, PR, SLA, KPI) where Thai companies use them.','',
+ `Company type: ${TYPES[SET.t]}`,`Department: ${dn(b.d)}`,`SOP: ${b.code} ${d.title.trim()||b.name}${b.en?` (${b.en})`:''}`,`Purpose in the SOP register: ${b.purpose}`,`Main owner: ${b.owner}`,`Stakeholders: ${b.stake.join(', ')}`,'',
+ 'Interview notes from the people who do this work. Treat them as the main source. Do not invent company-specific numbers, money limits, system names, people or timings: where the notes do not say, write a short placeholder in square brackets, such as [ระบุวงเงิน].',
+ '"""',d.notes.trim().slice(0,30000)||'(no notes yet: write a sensible standard draft for this SOP, with bracketed placeholders for company-specific details)','"""','',
+ 'Current draft (keep what the owner already wrote unless the notes contradict it):',JSON.stringify(curContent(d)),'',
+ 'Reply with only one JSON object, no other text:',
+ '{"purpose":"...","scope":"...","defs":"term: meaning, one per line","roles":"role: duty, one per line","steps":[{"who":"role","what":"one action","doc":"form or record, or empty","dec":false,"no":""}],"forms":"one per line","controls":"control point or KPI, one per line","refs":"related SOPs or documents, one per line"}','',
+ 'Rules for steps: 5 to 14 steps in order. Each step is one action by one role. Use exactly the same role name every time the same role acts. Mark approvals and yes/no checks with "dec": true, write them as a question, and set "no" to the step number to go back to when the answer is no (or "" if the process simply stops). The step after a decision is what happens when the answer is yes.'].join('\n');
+}
+function normDraft(o){
+ if(!o||typeof o!=='object'||Array.isArray(o))return null;
+ const steps=Array.isArray(o.steps)?o.steps.slice(0,40).filter(s=>s&&typeof s==='object').map(s=>({who:str(s.who,200),what:str(s.what,1200),doc:str(s.doc,300),dec:s.dec===true||s.dec==='true',no:str(s.no,3).replace(/\D/g,'')})).filter(s=>s.what.trim()):[];
+ const r={steps};['purpose','scope','defs','roles','forms','controls','refs'].forEach(k=>r[k]=Array.isArray(o[k])?o[k].map(x=>str(x,500)).join('\n'):str(o[k],6000));
+ if(!steps.length&&!r.purpose.trim())return null;
+ return r;
+}
+async function aiDraft(){
+ if(!sampleFn||ED.ctl)return;
+ const code=ED.code;const ctl=new AbortController();ED.ctl=ctl;
+ setAi('Claude กำลังอ่านบันทึกและร่างเอกสาร อาจใช้เวลา 1–2 นาที…',true);
+ try{
+  const o=await sampleFn.json(draftPrompt(),{modelTier:'default',signal:ctl.signal,onText:({text})=>{if(ED.code===code)setAi(`Claude กำลังเขียน… ${text.length.toLocaleString('th-TH')} ตัวอักษร`,true)}});
+  if(ED.code!==code)return;
+  const dr=normDraft(o);
+  if(!dr){setAi('ร่างที่ได้ไม่ครบรูปแบบ ลองกดอีกครั้ง',false);return}
+  ED.draft=dr;renderDraft();setAi('',false);
+ }catch(e){
+  if(ED.code!==code)return;
+  setAi(aiErr(e),false);
+ }finally{if(ED.ctl===ctl)ED.ctl=null;if(ED.code===code){const st=$('#aiStop');if(st)st.hidden=true;const bt=$('#aiBtn');if(bt)bt.disabled=false}}
+}
+function aiErr(e){
+ const c=e&&e.code;
+ if(c==='cancelled')return '';
+ if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){sampleFn=null;['#aiBtn','#revBtn'].forEach(s=>{const el=$(s);if(el)el.hidden=true});const alt=$('details.alt');if(alt)alt.open=true;return 'ใช้ Claude จากหน้านี้ไม่ได้ ใช้วิธีคัดลอกคำสั่งไปที่หน้าแชตด้านล่างแทน'}
+ if(c==='rate_limited')return 'ใช้งานถี่เกินไปหรือถึงขีดจำกัดการใช้งาน ลองใหม่ภายหลัง';
+ if(c==='invalid_json')return 'คำตอบของ Claude อ่านไม่ได้ ลองกดอีกครั้ง';
+ if(c==='prompt_too_large')return 'บันทึกยาวเกินไป ลองตัดให้สั้นลง';
+ if(c==='session_expired')return 'ต้องลงชื่อเข้าใช้ Claude อีกครั้ง';
+ if(c==='refused')return 'Claude ไม่สามารถร่างจากข้อมูลนี้ได้ ลองปรับบันทึก';
+ return 'เชื่อมต่อ Claude ไม่สำเร็จ ลองอีกครั้ง';
+}
+function applyDraft(all){
+ const d=ensureDoc(ED.code),r=ED.draft;if(!r)return;
+ const sc=$('#edBody').scrollTop,sd=dlg.scrollTop;
+ ['purpose','scope','defs','roles','forms','controls','refs'].forEach(k=>{if(r[k].trim()&&(all||!d[k].trim()))d[k]=r[k]});
+ if(r.steps.length&&(all||!d.steps.some(s=>s.what.trim())))d.steps=r.steps;
+ if(d.stage<2)d.stage=2;
+ ED.draft=null;d.example=false;d.upd=new Date().toISOString();
+ schedule('sops/'+ED.code,true);renderEd();$('#edBody').scrollTop=sc;dlg.scrollTop=sd;renderMainSoon();
+ const m=$('#edMsg');m.textContent='นำร่างจาก Claude ไปใช้แล้ว ขั้นตอนถูกย้ายมาที่ “ร่างเอกสาร” ตรวจทานและเติมข้อมูลในวงเล็บเหลี่ยม';m.className='hint';
+}
+async function aiReview(){
+ if(!sampleFn||ED.rctl)return;
+ const code=ED.code,ctl=new AbortController();ED.rctl=ctl;const btn=$('#revBtn'),msg=$('#revMsg');
+ btn.disabled=true;msg.textContent='Claude กำลังตรวจ…';ED.review=null;renderReview();
+ const p=['You are reviewing a draft SOP for a Thai company before it is piloted. Check it against this 8-part template: purpose, scope, definitions, roles, procedure steps with a responsible role, forms and records, control points and KPIs, references; and check document control (author, reviewer, approver).',
+ 'Look for: missing or thin sections, steps without a role, vague steps, missing approvals or handoffs to other departments, decisions without a "no" path, controls that cannot be measured, bracketed placeholders still to fill.',
+ 'Reply in Thai with at most 6 short lines, each starting with "- ", most important first. If the SOP is ready to pilot, reply with one line saying so.','','SOP:',docText(code,ED.doc,ED.b).slice(0,40000)].join('\n');
+ try{
+  const {text}=await sampleFn(p,{modelTier:'default',signal:ctl.signal});
+  if(ED.code!==code)return;
+  ED.review=text.split('\n').map(l=>l.replace(/^[\s\-•*\d.)]+/,'').trim()).filter(Boolean).slice(0,8);msg.textContent='';renderReview();
+ }catch(e){if(ED.code===code)msg.textContent=aiErr(e)}
+ finally{if(ED.rctl===ctl)ED.rctl=null;if(ED.code===code&&btn.isConnected)btn.disabled=false}
+}
+function mic(){
+ if(!dict)return;
+ if(ED.listening){dict.stop().catch(()=>{});return}
+ dict.start().catch(e=>{const l=$('#micLive');if(e&&e.code==='not_granted'){dict=null;const r=$('#micRow');if(r)r.hidden=true}else if(l)l.textContent='เริ่มบันทึกเสียงไม่สำเร็จ ลองอีกครั้ง'});
+}
+function bindDict(){
+ dict.onPartial(({text})=>{const l=$('#micLive');if(ED.code&&l)l.textContent=text});
+ dict.onFinal(({text})=>{
+  if(!ED.code||readOnly||!text)return;const d=ED.doc;
+  d.notes=(d.notes.trim()?d.notes.replace(/\s+$/,'')+' ':'')+text.trim();
+  const ta=dlg.querySelector('[data-k="notes"]');if(ta)ta.value=d.notes;
+  const l=$('#micLive');if(l)l.textContent='';touchEd();
+ });
+ dict.onState(({state})=>{ED.listening=state==='listening';const b=$('#micBtn');if(b)b.textContent=ED.listening?'หยุดบันทึกเสียง':'พูดแทนการพิมพ์';if(!ED.listening){const l=$('#micLive');if(l)l.textContent=''}});
+}
+
+/* ---------- export ---------- */
+function docText(code,d,b){
+ const L=[];const t=d.title.trim()||b.name;
+ L.push(`${SET.company?SET.company+' · ':''}ระเบียบปฏิบัติงาน (SOP)`,`${code} ${t}`,`แผนก: ${dn(b.d)} · ฉบับที่ ${d.rev||'00'} · วันที่มีผล ${fmtD(d.eff)||'-'}`,`ผู้จัดทำ: ${d.author||'-'} · ผู้ตรวจสอบ: ${d.reviewer||'-'} · ผู้อนุมัติ: ${d.approver||'-'}`,'');
+ SECS.forEach(s=>L.push(s[1],d[s[0]].trim()||'-',''));
+ L.push('5. ขั้นตอนการปฏิบัติงาน');
+ d.steps.forEach((s,i)=>L.push(`${i+1}. [${s.who||'ไม่ระบุ'}] ${s.what}${s.dec?` (ตัดสินใจ: ถ้าไม่ผ่าน${s.no?` ไปขั้นที่ ${s.no}`:' สิ้นสุด'})`:''}${s.doc?` · เอกสาร: ${s.doc}`:''}`));
+ if(!d.steps.length)L.push('-');L.push('');
+ SECS2.forEach(s=>L.push(s[1],d[s[0]].trim()||'-',''));
+ if(d.hist.length){L.push('ประวัติการแก้ไข');d.hist.forEach(h=>L.push(`ฉบับที่ ${h.rev} · ${fmtD(h.date)} · ${h.what}`))}
+ if(d.next)L.push('',`ทบทวนครั้งถัดไป: ${fmtD(d.next)}`);
+ return L.join('\n');
+}
+function exportHTML(code,d,b){
+ const t=d.title.trim()||b.name;
+ const para=v=>v.trim()?v.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l)}</p>`).join(''):'<p class="na">-</p>';
+ const f=flowSVG(d.steps,{laneW:190,c:CX,id:'x'});
+ const sig=(r,n)=>`<td><b>${r}</b><span>${esc(n||'')}</span><i>ลงชื่อ</i><i>วันที่</i></td>`;
+ return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(code+' '+t)}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet"><style>
+body{font:15px/1.65 'IBM Plex Sans Thai',system-ui,sans-serif;color:#151311;background:#fff;margin:0;padding:32px 20px}
+main{max-width:860px;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:0 0 18px}
+td,th{border:1px solid #151311;padding:6px 10px;vertical-align:top;text-align:left}
+.hd .co{width:28%;font-weight:700;font-size:17px;vertical-align:middle}
+.hd .ti small{display:block;color:#5d5850}.hd .ti b{font-size:19px;line-height:1.35}
+.hd td.k{width:16%;color:#5d5850;font-size:13px;white-space:nowrap}
+.sg td{width:33%;height:120px}.sg b{display:block}.sg span{display:block;min-height:24px}.sg i{display:block;font-style:normal;color:#5d5850;font-size:13px;border-bottom:1px dotted #5d5850;margin-top:14px}
+h2{font-size:17px;margin:24px 0 6px;padding-bottom:4px;border-bottom:2px solid #151311}
+p{margin:0 0 4px}.na{color:#5d5850}
+.flow{overflow-x:auto;border:1px solid #cfcac2;margin:8px 0 14px}.flow svg{display:block}
+.st th{background:#f3f1ec;font-size:13px}.st td:first-child{width:40px;text-align:center}
+.foot{margin-top:28px;font-size:13px;color:#5d5850}
+@media print{body{padding:0}.flow{overflow:visible;border:0}.flow svg{max-width:100%;height:auto}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head><body><main>
+<table class="hd"><tr><td rowspan="3" class="co">${esc(SET.company||'ชื่อบริษัท')}</td><td rowspan="3" class="ti"><small>ระเบียบปฏิบัติงาน (Standard Operating Procedure)</small><b>${esc(t)}</b></td><td class="k">รหัสเอกสาร</td><td>${esc(code)}</td></tr><tr><td class="k">ฉบับที่</td><td>${esc(d.rev||'00')}</td></tr><tr><td class="k">วันที่มีผล</td><td>${esc(fmtD(d.eff)||'-')}</td></tr><tr><td class="k">แผนก</td><td>${esc(dn(b.d))}</td><td class="k">ทบทวนครั้งถัดไป</td><td>${esc(fmtD(d.next)||'-')}</td></tr></table>
+<table class="sg"><tr>${sig('ผู้จัดทำ',d.author)}${sig('ผู้ตรวจสอบ',d.reviewer)}${sig('ผู้อนุมัติ',d.approver)}</tr></table>
+${SECS.map(s=>`<h2>${s[1]}</h2>${para(d[s[0]])}`).join('')}
+<h2>5. ขั้นตอนการปฏิบัติงาน</h2>${f?`<div class="flow">${f.svg}</div>`:''}
+${d.steps.length?`<table class="st"><tr><th>ขั้น</th><th>ผู้รับผิดชอบ</th><th>รายละเอียด</th><th>เอกสาร/แบบฟอร์ม</th></tr>${d.steps.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.who)}</td><td>${esc(s.what)}${s.dec?`<br><small>จุดตัดสินใจ: ถ้าไม่ผ่าน${s.no?` ไปขั้นที่ ${esc(s.no)}`:' สิ้นสุดกระบวนการ'}</small>`:''}</td><td>${esc(s.doc)}</td></tr>`).join('')}</table>`:'<p class="na">-</p>'}
+${SECS2.map(s=>`<h2>${s[1]}</h2>${para(d[s[0]])}`).join('')}
+<h2>ประวัติการแก้ไข</h2>${d.hist.length?`<table><tr><th>ฉบับที่</th><th>วันที่</th><th>รายละเอียด</th></tr>${d.hist.map(h=>`<tr><td>${esc(h.rev)}</td><td>${esc(fmtD(h.date))}</td><td>${esc(h.what)}</td></tr>`).join('')}</table>`:'<p class="na">-</p>'}
+<p class="foot">พิมพ์จากระบบจัดทำ SOP · สถานะ: ${esc(STG[d.stage])}</p>
+</main></body></html>`;
+}
+async function dlDoc(){
+ if(!dl||!ED.code)return;
+ const html=exportHTML(ED.code,ED.doc,ED.b);
+ try{await dl.save({filename:`${ED.code}.html`,data:html})}
+ catch(e){dlErr(e)}
+}
+function dlErr(e){
+ const c=e&&e.code;
+ if(c==='declined')return;
+ if(c==='rate_limited'){toast('มีหน้าต่างยืนยันค้างอยู่ ลองอีกครั้งในอีกสักครู่');return}
+ if(['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable','extension_not_enabled'].includes(c)){dl=null;$('#csv').hidden=true;const b=$('#edDl');if(b)b.hidden=true;toast(c==='host_unavailable'?'แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้านี้ในเบราว์เซอร์แทน':'ดาวน์โหลดจากหน้านี้ไม่ได้ ใช้ปุ่มคัดลอกแทน');return}
+ toast('ดาวน์โหลดไม่สำเร็จ');
+}
+function rows(){
+ const out=[];
+ visible(all()).forEach(o=>o.g.forEach(x=>{const doc=DOCS[x.code];out.push([dn(x.d),x.k,x.code,x.name,x.en,x.purpose,x.owner,x.stake.join(', '),PH[x.p].n,x.law?'ใช่':'',STG[x.st],doc?doc.author:'',doc?doc.approver:'',doc&&doc.eff?fmtD(doc.eff):''])}));
+ return out;
+}
+const HEAD=['แผนก','ลำดับ','รหัส','ชื่อเอกสาร SOP','ชื่อภาษาอังกฤษ','วัตถุประสงค์','ผู้รับผิดชอบหลัก (Owner)','ผู้เกี่ยวข้อง (Stakeholders)','ระยะ','ข้อกฎหมายเกี่ยวข้อง','ขั้นตอน','ผู้จัดทำ','ผู้อนุมัติ','วันที่มีผล'];
+async function copyText(txt,ok,inEd){
+ try{await navigator.clipboard.writeText(txt);if(inEd){const m=$('#edMsg');m.textContent=ok;m.className='hint'}else toast(ok)}
+ catch(e){const box=inEd?$('#edCopyBox'):$('#copyBox'),ta=inEd?$('#edCopyTa'):$('#copyTa');box.hidden=false;ta.value=txt;ta.focus();ta.select()}
+}
+
+/* ---------- add SOP ---------- */
+const add=$('#add');
+$('#addBtn').addEventListener('click',()=>{
+ if(readOnly)return;
+ $('#aDept').innerHTML=DEPTS.filter(d=>d.fixed||SET.d.includes(d.id)).map(d=>`<option value="${d.id}">${esc(dn(d))}</option>`).join('');
+ ['#aName','#aEn','#aPur','#aOwn','#aStk'].forEach(s=>$(s).value='');$('#aP').value='2';$('#addMsg').textContent='';
+ try{add.showModal()}catch(e){add.setAttribute('open','')}
+ $('#aName').focus();
+});
+$('#addCancel').addEventListener('click',()=>add.close());
+$('#addForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#aName').value.trim();if(!name){$('#addMsg').textContent='ใส่ชื่อ SOP ก่อน';$('#aName').focus();return}
+ const dept=$('#aDept').value;if(!DEPTS.some(d=>d.id===dept))return;
+ const used=Object.keys(DOCS).filter(c=>dOf(c)===dept&&/-X\d+$/.test(c)).map(c=>+c.split('-X')[1]);
+ const code=`${dept}-X${pad(Math.max(0,...used)+1)}`;
+ const pur=$('#aPur').value.trim();
+ DOCS[code]=normDoc({custom:{n:name,e:$('#aEn').value.trim(),dept,p:+$('#aP').value,purpose:pur,owner:$('#aOwn').value.trim(),stake:$('#aStk').value.trim()},purpose:pur,rev:'00',upd:new Date().toISOString()},code);
+ schedule('sops/'+code,true);add.close();renderMain();openEd(code);
+});
+
+/* ---------- main events ---------- */
+document.addEventListener('click',e=>{
+ if(e.target.closest('dialog'))return;
+ const o=e.target.closest('[data-open]');if(o){openEd(o.dataset.open);return}
+ const bk=e.target.closest('.blk');if(bk){openEd(bk.dataset.c);return}
+ const v=e.target.closest('[data-view]');if(v){V.v=v.dataset.view;saveView();renderTools();renderReg(all());return}
+ const f=e.target.closest('[data-filter]');if(f){V.f=+f.dataset.filter;saveView();renderTools();renderReg(all())}
+});
+document.addEventListener('change',e=>{
+ const s=e.target.closest('select[data-stage]');if(!s||readOnly)return;
+ const c=s.dataset.stage,v=+s.value;
+ if(!setStage(c,v)){s.value=String(stageOf(c));toast('ใส่ชื่อผู้อนุมัติในเอกสารก่อนประกาศใช้ กดชื่อ SOP เพื่อเปิดเอกสาร');return}
+ s.className='stg g'+v;renderMainSoon();
+});
+$('#types').addEventListener('change',e=>{if(e.target.name==='bt'&&!readOnly){SET.t=e.target.value;schedule('settings/main',true);renderAll()}});
+$('#chips').addEventListener('change',e=>{
+ if(e.target.type!=='checkbox'||readOnly)return;
+ const on=new Set([...document.querySelectorAll('#chips input:checked')].map(i=>i.value));
+ SET.d=DEPTS.filter(d=>on.has(d.id)).map(d=>d.id);schedule('settings/main',true);renderMain();
+});
+$('#company').addEventListener('input',e=>{if(readOnly)return;SET.company=e.target.value.slice(0,120);schedule('settings/main')});
+$('#start').addEventListener('change',e=>{if(readOnly)return;SET.start=parseD(e.target.value)?e.target.value:'';schedule('settings/main',true);renderMain()});
+$('#q').addEventListener('input',e=>{V.q=e.target.value;renderReg(all())});
+$('#copy').addEventListener('click',()=>copyText([HEAD,...rows()].map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n'),'คัดลอกแล้ว วางใน Excel หรือ Google Sheets ได้เลย',false));
+$('#csv').addEventListener('click',async()=>{
+ if(!dl)return;
+ const q=v=>{const s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const data='﻿'+[HEAD,...rows()].map(r=>r.map(q).join(',')).join('\r\n');
+ try{await dl.save({filename:'ทะเบียน-SOP.csv',data})}catch(e){dlErr(e)}
+});
+
+/* ---------- start ---------- */
+renderAll();
+const C=window.claude;
+if(!C||typeof C.use!=='function'){mode='local';setSync('local')}
+else{
+ C.use('sample').then(s=>{sampleFn=s||null;if(ED.code)renderEd()}).catch(()=>{});
+ C.use('dictation').then(d=>{if(d){dict=d;bindDict();if(ED.code){const r=$('#micRow');if(r)r.hidden=readOnly}}}).catch(()=>{});
+ C.use('downloads').then(d=>{dl=d||null;$('#csv').hidden=!dl;if(ED.code)edHead()}).catch(()=>{});
+ C.use('db').then(async d=>{
+  if(!d){mode='local';setSync('local');return}
+  db=d;mode='db';setSync('loading');
+  try{const u=await C.use('user');if(u&&typeof u.can==='function'){const w=await u.can('data.write');if(w===false)setReadOnly(true)}}catch(e){}
+  let live=false;
+  const tm=setTimeout(()=>{if(!live)setSync('timeout')},10000);
+  db.collection('sops').onSnapshot(snap=>{
+   const next={};
+   snap.docs.forEach(s=>{if(s.exists&&CODE_RE.test(s.id))next[s.id]=normDoc(s.data(),s.id)});
+   Object.keys(DOCS).forEach(c=>{const k='sops/'+c;if(c===ED.code||timers[k]||pend[k]||busy[k])next[c]=DOCS[c]});
+   [timers,pend,busy].forEach(o=>Object.keys(o).forEach(k=>{if(o[k]&&k.startsWith('sops/')){const c=k.slice(5);if(!DOCS[c])delete next[c]}}));
+   DOCS=next;
+   if(!snap.metadata.fromCache&&!live){live=true;clearTimeout(tm);setSync('live')}
+   renderMain();
+  },()=>{clearTimeout(tm);setSync('error')});
+  db.doc('settings/main').onSnapshot(s=>{
+   if(timers['settings/main']||pend['settings/main']||busy['settings/main'])return;
+   SET=normSet(s.exists?s.data():null);renderAll();
+  },()=>{});
+ }).catch(()=>{mode='local';setSync('local')});
+}
+}
+</script>
+</body>
+</html>
